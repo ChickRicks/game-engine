@@ -1,0 +1,10 @@
+.git
+.github
+target
+site
+.venv
+__pycache__
+*.pyc
+.idea
+.vscode
+.DS_Store

@@ -1,3 +1,15 @@
-/target
-.obsidian
-.venv
+# MkDocs
+site/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Rust
+target/
+
+# Editor
+.idea/
+.vscode/
+.DS_Store

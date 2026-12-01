@@ -6,7 +6,7 @@
 	],
 	"settings": {
 		"rust-analyzer.cargo.features": "all",
-		"rust-analyzer.checkOnSave": "clippy",
+		"rust-analyzer.checkOnSave": true,
 		"rust-analyzer.linkedProjects": ["Cargo.toml"],
 		"files.exclude": {
 		"**/docs": true,
@@ -14,7 +14,8 @@
 		"**/.venv":true,
 		"**/.obsidian": true,
 		"**/.github":true,
-		"**/target":true
+		"**/target":true,
+		"**/Templates":true
 		}
 	}
 }

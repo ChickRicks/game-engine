@@ -1,0 +1,10 @@
+{
+  "hidden": true,
+  "hiddenList": [
+    "site",
+    "src",
+    "gitignore",
+    "Cargo.toml",
+    "docs/javascripts"
+  ]
+}
