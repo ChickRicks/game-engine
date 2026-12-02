@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/1-fundamentos-rust/Estruturas-de-dados/Struct.md",
+                "file": "docs/8-planos-futuros/Linguagem/index.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Struct"
+              "title": "index"
             }
           }
         ]
@@ -198,28 +198,35 @@
       "templates:Inserir modelo": false
     }
   },
-  "active": "a33c5cbda8e016e8",
+  "active": "05077c0e3c0e877e",
   "lastOpenFiles": [
-    "rust-toolchain.toml",
-    "docker-compose.yml",
-    "docker/Dockerfile.docs",
-    "docker",
+    "site/search/search_index.json",
+    "site/search",
+    "site/devlog/index.html",
+    "site/devlog",
+    "site/Templates/footnotes/index.html",
+    "site/Templates/footnotes",
+    "site/Templates/UML/index.html",
+    "site/Templates/UML",
+    "site/Templates/Template/index.html",
+    "site/Templates/Template",
+    "site/Templates/Contexto Nova Conversa/index.html",
+    "site/assets/images/favicon.png",
+    "docs/8-planos-futuros/index.md",
+    "docs/8-planos-futuros/Linguagem/index.md",
+    "docs/8-planos-futuros/Linguagem.md",
+    "docs/7-gui-engine/index.md",
+    "docs/1-fundamentos-rust/Estruturas-de-dados/Struct.md",
+    "Sem título.md",
+    "docs/devlog/index.md",
     "docs/Templates/footnotes.md",
     "docs/Templates/UML.md",
     "docs/Templates/Template.md",
-    "docs/Templates/Gerador de Fluxo para MkDocs.py",
     "docs/Templates/Contexto Nova Conversa.md",
     "docs/Templates/Contexto Nova Conversa (Atualizado).md",
     "docs/Templates/Code.md",
-    "docs/Templates",
-    "target/debug/incremental/game_engine-1nks3fmykzdhk/s-hoh802g3ds-1gguqs7-9npjvdz8ubr4s27tkfj5nw7ji/work-products.bin",
-    "target/debug/incremental/game_engine-1nks3fmykzdhk/s-hoh802g3ds-1gguqs7-9npjvdz8ubr4s27tkfj5nw7ji/query-cache.bin",
-    "target/debug/incremental/game_engine-1nks3fmykzdhk/s-hoh802g3ds-1gguqs7-9npjvdz8ubr4s27tkfj5nw7ji/dep-graph.bin",
-    "target/debug/incremental/game_engine-1nks3fmykzdhk/s-hoh802g3ds-1gguqs7-9npjvdz8ubr4s27tkfj5nw7ji",
-    "target/debug/incremental/game_engine-1b3i9q1gj8yom/s-hoh802g3ds-1yrj14v-c9m2qupf8wftberszar7ls1cl/work-products.bin",
     "docs/index.md",
     "docs/1-fundamentos-rust/Estruturas-de-dados/Enum.md",
-    "docs/1-fundamentos-rust/Estruturas-de-dados/Struct.md",
     "docs/1-fundamentos-rust/6-Funcoes.md",
     "docs/1-fundamentos-rust/7-Escopo.md",
     "docs/1-fundamentos-rust/4-Condicionais.md",
@@ -229,12 +236,6 @@
     "docs/1-fundamentos-rust/1-Prints-e-comentarios.md",
     "docs/1-fundamentos-rust/UML/UML Print.md",
     "docs/1-fundamentos-rust/UML/UML Operadores.md",
-    "docs/1-fundamentos-rust/UML/UML LLBRT.md",
-    "docs/1-fundamentos-rust/UML/UML Lacos.md",
-    "docs/1-fundamentos-rust/UML/UML Condicional.md",
-    "docs/1-fundamentos-rust/11-Tipos-de-estrutura-de-dados.md",
-    "docs/1-fundamentos-rust/10-Borrowing.md",
-    "docs/1-fundamentos-rust/9-Ownership.md",
-    "docs/1-fundamentos-rust/8-Strings.md"
+    "docs/1-fundamentos-rust/UML/UML LLBRT.md"
   ]
 }
