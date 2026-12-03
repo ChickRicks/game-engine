@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/8-planos-futuros/Linguagem/index.md",
+                "file": "docs/tags.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "index"
+              "title": "tags"
             }
           }
         ]
@@ -198,27 +198,30 @@
       "templates:Inserir modelo": false
     }
   },
-  "active": "05077c0e3c0e877e",
+  "active": "a33c5cbda8e016e8",
   "lastOpenFiles": [
-    "site/search/search_index.json",
-    "site/search",
-    "site/devlog/index.html",
-    "site/devlog",
-    "site/Templates/footnotes/index.html",
-    "site/Templates/footnotes",
-    "site/Templates/UML/index.html",
-    "site/Templates/UML",
-    "site/Templates/Template/index.html",
-    "site/Templates/Template",
-    "site/Templates/Contexto Nova Conversa/index.html",
-    "site/assets/images/favicon.png",
     "docs/8-planos-futuros/index.md",
+    "docs/tags.md",
+    "docs/devlog/Sem título.md",
+    "docs/devlog/posts",
+    "docs/devlog/index.md",
+    "docs/devlog",
     "docs/8-planos-futuros/Linguagem/index.md",
-    "docs/8-planos-futuros/Linguagem.md",
     "docs/7-gui-engine/index.md",
+    "docs/trilha/index.md",
+    "docs/trilha",
+    "docs/nav.md",
+    "target/debug/build/game_engine/85fc18e2c89f3f47/fingerprint/invoked.timestamp",
+    "target/debug/build/game_engine/7eaac4bc6b248f03/fingerprint/invoked.timestamp",
+    "target/debug/build/game_engine/85fc18e2c89f3f47/out",
+    "target/debug/build/game_engine/85fc18e2c89f3f47/fingerprint",
+    "target/debug/build/game_engine/7eaac4bc6b248f03/out",
+    "target/debug/build/game_engine/7eaac4bc6b248f03/fingerprint",
+    "target/debug/build/game_engine/85fc18e2c89f3f47",
+    "site/assets/images/favicon.png",
+    "docs/8-planos-futuros/Linguagem.md",
     "docs/1-fundamentos-rust/Estruturas-de-dados/Struct.md",
     "Sem título.md",
-    "docs/devlog/index.md",
     "docs/Templates/footnotes.md",
     "docs/Templates/UML.md",
     "docs/Templates/Template.md",
@@ -233,9 +236,6 @@
     "docs/1-fundamentos-rust/5-Lacos-de-repeticao.md",
     "docs/1-fundamentos-rust/3-Operadores.md",
     "docs/1-fundamentos-rust/2-Variaveis-e-constantes.md",
-    "docs/1-fundamentos-rust/1-Prints-e-comentarios.md",
-    "docs/1-fundamentos-rust/UML/UML Print.md",
-    "docs/1-fundamentos-rust/UML/UML Operadores.md",
-    "docs/1-fundamentos-rust/UML/UML LLBRT.md"
+    "docs/1-fundamentos-rust/1-Prints-e-comentarios.md"
   ]
 }
