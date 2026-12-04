@@ -1,24 +1,24 @@
 {
   "main": {
-    "id": "f351505e40154dd4",
+    "id": "d9638b6849f24619",
     "type": "split",
     "children": [
       {
-        "id": "98c25831fd393008",
+        "id": "6e6d9e4394710185",
         "type": "tabs",
         "children": [
           {
-            "id": "a33c5cbda8e016e8",
+            "id": "56a836a84eab3dbc",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/1-fundamentos-rust/Estruturas-de-dados/Struct.md",
+                "file": "docs/index.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Struct"
+              "title": "index"
             }
           }
         ]
@@ -27,21 +27,21 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "cd98afb68388e01c",
+    "id": "4b9c458bbf517009",
     "type": "split",
     "children": [
       {
-        "id": "6e6068f4834359ac",
+        "id": "7c4f5fa93aa9956b",
         "type": "tabs",
         "children": [
           {
-            "id": "05077c0e3c0e877e",
+            "id": "59919b244f740bda",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": true,
+                "autoReveal": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
@@ -50,7 +50,7 @@
             }
           },
           {
-            "id": "5767a160fcd3d0cf",
+            "id": "4419ac02a423208d",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -59,7 +59,7 @@
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
-                "extraContext": true,
+                "extraContext": false,
                 "sortOrder": "alphabetical"
               },
               "icon": "lucide-search",
@@ -67,7 +67,7 @@
             }
           },
           {
-            "id": "493ccce60af17fce",
+            "id": "be2969d2fad4d3db",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -83,18 +83,18 @@
       }
     ],
     "direction": "horizontal",
-    "width": 263.328125
+    "width": 300
   },
   "right": {
-    "id": "d0fe0e167c8bce91",
+    "id": "9de0d614ebd76e05",
     "type": "split",
     "children": [
       {
-        "id": "34a1859daec68d71",
+        "id": "d869e7ca057b6599",
         "type": "tabs",
         "children": [
           {
-            "id": "8a41e5340cd6f53a",
+            "id": "2db3aaf3f02e87ae",
             "type": "leaf",
             "state": {
               "type": "backlink",
@@ -112,7 +112,7 @@
             }
           },
           {
-            "id": "c9b9f5638be13037",
+            "id": "1f5f8402bfcf7b3a",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
@@ -125,7 +125,7 @@
             }
           },
           {
-            "id": "931a4ccfc7a0b48b",
+            "id": "bb9eaf092cd8da3c",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -140,7 +140,7 @@
             }
           },
           {
-            "id": "29016b3b31c35fbf",
+            "id": "a6f1e65c52579e40",
             "type": "leaf",
             "state": {
               "type": "all-properties",
@@ -154,12 +154,11 @@
             }
           },
           {
-            "id": "f804fa5da9a95f0e",
+            "id": "00e8ad60a81f781d",
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
-                "file": "Sem título.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -169,7 +168,7 @@
             }
           },
           {
-            "id": "6e15bcd92d233b19",
+            "id": "f7baa59cd6de45ff",
             "type": "leaf",
             "state": {
               "type": "git-view",
@@ -187,23 +186,21 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "templater-obsidian:Templater": false,
       "switcher:Abrir a troca rápida": false,
       "graph:Abrir visualização em gráfico": false,
       "canvas:Criar novo canvas": false,
       "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
       "command-palette:Abrir paleta de comandos": false,
       "bases:Criar nova base": false,
-      "obsidian-git:Open Git source control": false,
-      "templater-obsidian:Templater": false,
-      "templates:Inserir modelo": false
+      "obsidian-git:Open Git source control": false
     }
   },
-  "active": "a33c5cbda8e016e8",
+  "active": "56a836a84eab3dbc",
   "lastOpenFiles": [
+    "docs/1-fundamentos-rust/Estruturas-de-dados/Struct.md",
     "rust-toolchain.toml",
-    "docker-compose.yml",
-    "docker/Dockerfile.docs",
-    "docker",
     "docs/Templates/footnotes.md",
     "docs/Templates/UML.md",
     "docs/Templates/Template.md",
@@ -212,29 +209,29 @@
     "docs/Templates/Contexto Nova Conversa (Atualizado).md",
     "docs/Templates/Code.md",
     "docs/Templates",
-    "target/debug/incremental/game_engine-1nks3fmykzdhk/s-hoh802g3ds-1gguqs7-9npjvdz8ubr4s27tkfj5nw7ji/work-products.bin",
-    "target/debug/incremental/game_engine-1nks3fmykzdhk/s-hoh802g3ds-1gguqs7-9npjvdz8ubr4s27tkfj5nw7ji/query-cache.bin",
-    "target/debug/incremental/game_engine-1nks3fmykzdhk/s-hoh802g3ds-1gguqs7-9npjvdz8ubr4s27tkfj5nw7ji/dep-graph.bin",
-    "target/debug/incremental/game_engine-1nks3fmykzdhk/s-hoh802g3ds-1gguqs7-9npjvdz8ubr4s27tkfj5nw7ji",
-    "target/debug/incremental/game_engine-1b3i9q1gj8yom/s-hoh802g3ds-1yrj14v-c9m2qupf8wftberszar7ls1cl/work-products.bin",
-    "docs/index.md",
-    "docs/1-fundamentos-rust/Estruturas-de-dados/Enum.md",
-    "docs/1-fundamentos-rust/Estruturas-de-dados/Struct.md",
-    "docs/1-fundamentos-rust/6-Funcoes.md",
-    "docs/1-fundamentos-rust/7-Escopo.md",
-    "docs/1-fundamentos-rust/4-Condicionais.md",
-    "docs/1-fundamentos-rust/5-Lacos-de-repeticao.md",
-    "docs/1-fundamentos-rust/3-Operadores.md",
+    "docker/Dockerfile.docs",
+    "docker",
     "docs/1-fundamentos-rust/2-Variaveis-e-constantes.md",
     "docs/1-fundamentos-rust/1-Prints-e-comentarios.md",
-    "docs/1-fundamentos-rust/UML/UML Print.md",
-    "docs/1-fundamentos-rust/UML/UML Operadores.md",
+    "docs/1-fundamentos-rust/UML/UML Condicional.md",
+    "game-engine.code-workspace",
+    "target/debug/incremental/game_engine-1vgeeo43sk903/s-hoa3y4yt55-0ls0wq1-working/dep-graph.part.bin",
+    "target/debug/incremental/game_engine-1vgeeo43sk903/s-hoa3y4yt55-0ls0wq1-working/work-products.bin",
+    "target/debug/incremental/game_engine-1vgeeo43sk903/s-hoa3y4yt55-0ls0wq1-working/query-cache.bin",
+    "target/debug/incremental/game_engine-1vgeeo43sk903/s-hoa3y4yt55-0ls0wq1-working/dep-graph.bin",
+    "docs/1-fundamentos-rust/Estruturas-de-dados/Hashmap.md",
+    "docs/1-fundamentos-rust/3-Operadores.md",
+    "docs/1-fundamentos-rust/6-Funcoes.md",
+    "docs/1-fundamentos-rust/5-Lacos-de-repeticao.md",
+    "docs/1-fundamentos-rust/4-Condicionais.md",
+    "docs/1-fundamentos-rust/0-index.md",
     "docs/1-fundamentos-rust/UML/UML LLBRT.md",
     "docs/1-fundamentos-rust/UML/UML Lacos.md",
-    "docs/1-fundamentos-rust/UML/UML Condicional.md",
-    "docs/1-fundamentos-rust/11-Tipos-de-estrutura-de-dados.md",
-    "docs/1-fundamentos-rust/10-Borrowing.md",
-    "docs/1-fundamentos-rust/9-Ownership.md",
-    "docs/1-fundamentos-rust/8-Strings.md"
+    "docs/1-fundamentos-rust/Consolidação de aprendizado/Desafio.md",
+    "docs/1-fundamentos-rust/UML/UML Operadores.md",
+    "docs/1-fundamentos-rust/UML/UML Variáveis e constantes.md",
+    "docs/1-fundamentos-rust/UML/UML Print.md",
+    "Templates/UML.md",
+    "docs/1-fundamentos-rust/9-Ownership.md"
   ]
 }

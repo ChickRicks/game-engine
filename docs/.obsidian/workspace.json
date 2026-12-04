@@ -1,0 +1,233 @@
+{
+  "main": {
+    "id": "29da299c616c60d9",
+    "type": "split",
+    "children": [
+      {
+        "id": "56865916cdf13498",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "77df7aa0592d9d54",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "1-fundamentos-rust/Estruturas-de-dados/Hashmap.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Hashmap"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "9885c862d6e64491",
+    "type": "split",
+    "children": [
+      {
+        "id": "5eaeaec0e137a787",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d2cb6ebf9e36d2da",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "6aec84445a369bc9",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "0811ec8e18ae5c88",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "7ae4267d64ed9049",
+    "type": "split",
+    "children": [
+      {
+        "id": "c07e4ba2a4fbcd07",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fbf5d3f45f3dac7f",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "1-fundamentos-rust/index.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Links inversos"
+            }
+          },
+          {
+            "id": "0b52c33258986de3",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "1-fundamentos-rust/index.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links de saída"
+            }
+          },
+          {
+            "id": "70dd7db31b7da543",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "e474a807f9ef6b22",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas as propriedades"
+            }
+          },
+          {
+            "id": "da937882fa4eb5ee",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "1-fundamentos-rust/index.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Sumário"
+            }
+          },
+          {
+            "id": "a499cc1b9494202a",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "graph:Abrir visualização em gráfico": false,
+      "canvas:Criar novo canvas": false,
+      "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Criar nova base": false,
+      "templater-obsidian:Templater": false,
+      "obsidian-git:Open Git source control": false
+    }
+  },
+  "active": "77df7aa0592d9d54",
+  "lastOpenFiles": [
+    "1-fundamentos-rust/Estruturas-de-dados/Struct.md",
+    "1-fundamentos-rust/Estruturas-de-dados/Vector.md",
+    "1-fundamentos-rust/Estruturas-de-dados/Array.md",
+    "1-fundamentos-rust/Estruturas-de-dados/Hashmap.md",
+    "1-fundamentos-rust/Estruturas-de-dados/Tuple.md",
+    "1-fundamentos-rust/10-Borrowing.md",
+    "1-fundamentos-rust/11-Tipos-de-estrutura-de-dados.md",
+    "javascripts/mermaid.js",
+    "1-fundamentos-rust/9-Ownership.md",
+    "1-fundamentos-rust/1-Prints-e-comentarios.md",
+    "1-fundamentos-rust/Estruturas-de-dados/Enum.md",
+    "1-fundamentos-rust/Estruturas-de-dados",
+    "1-fundamentos-rust/999-traits.md",
+    "1-fundamentos-rust/999-smart-pointers.md",
+    "1-fundamentos-rust/999-lifetimes.md",
+    "1-fundamentos-rust/8-Strings.md",
+    "1-fundamentos-rust/7-Escopo.md",
+    "1-fundamentos-rust/6-Funcoes.md",
+    "1-fundamentos-rust/5-Lacos-de-repeticao.md",
+    "1-fundamentos-rust/4-Condicionais.md",
+    "1-fundamentos-rust/3-Operadores.md",
+    "1-fundamentos-rust/2-Variaveis-e-constantes.md",
+    "1-fundamentos-rust/1-basics/7-Escopo.md",
+    "1-fundamentos-rust/index.md",
+    "Template.md",
+    "1-fundamentos-rust/basics.md",
+    "1-fundamentos-rust/borrowing.md"
+  ]
+}
