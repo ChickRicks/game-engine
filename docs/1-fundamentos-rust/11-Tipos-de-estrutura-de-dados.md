@@ -1,4 +1,7 @@
-[Arrays](Array.md): Estrutura estática que guarda mesmos valores.
+Essa página é um agrupamento de tipos de estruturas principais
+
+
+[Arrays](Estruturas-de-dados/Array.md): Estrutura estática que guarda mesmos valores.
 
 [Vectors](Estruturas-de-dados/Vector.md): Estrutura dinâmica que guarda mesmos valores.
 

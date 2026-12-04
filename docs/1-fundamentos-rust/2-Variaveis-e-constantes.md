@@ -3,6 +3,8 @@ status: Em andamento
 criado: 2026/11/01
 modificado: 2026/11/18
 autor: ChickRicks
+tipo: 
+- aprendizado
 ---
 # Variáveis e Constantes
 

@@ -3,6 +3,8 @@ status: Em andamento
 criado: 2026-11-07
 modificado: 2026-11-07
 autor: ChickRicks
+tipo: 
+- aprendizado
 ---
 # Vector
 

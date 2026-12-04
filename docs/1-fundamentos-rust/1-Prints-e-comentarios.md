@@ -3,6 +3,8 @@ status: Em andamento
 criado: 2026/10/31
 modificado: 2026-11-04
 autor: ChickRicks
+tipo: 
+- aprendizado
 ---
 # Prints e Comentários
 

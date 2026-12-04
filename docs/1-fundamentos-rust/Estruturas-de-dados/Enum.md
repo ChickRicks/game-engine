@@ -3,6 +3,8 @@ status: pendente
 criado: "2026-11-19"
 modificado: "2026-11-19"
 autor: ChickRicks
+tipo: 
+- aprendizado
 ---
 # Enum
 

@@ -21,4 +21,5 @@ Para a árvore ser plausível:
 	 2. Girar a direita: Caso o filho a esquerda seja vermelho, E o filho a esquerda dele também, é realizado uma rotação a direita.
 	 3. Subida de cor: Caso os dois filhos sejam vermelhos durante as correções, os filhos viram nós pretos e o pai vira um nó vermelho.
 	 4. As funções foram colocadas na ordem que acontece (primeiro rotações a esquerda, depois rotações a direita, e, por fim, a subida de cor).
-9. Remover envolve alguns cenários extras
+9. Remover envolve alguns cenários extras:
+	1. 
