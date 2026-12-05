@@ -67,8 +67,7 @@ plugins:
       authors: true
       authors_file: docs/devlog/.authors.yml
       pagination_per_page: 10
-  - tags:
-      tags_file: tags.md
+  - tags
 
 extra_javascript:
   - javascripts/mermaid.js
