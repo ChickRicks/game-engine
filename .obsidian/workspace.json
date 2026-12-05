@@ -200,13 +200,15 @@
   },
   "active": "a33c5cbda8e016e8",
   "lastOpenFiles": [
+    "docs/1-fundamentos-rust/0-index.md",
+    "docs/1-fundamentos-rust/Estruturas-de-dados/Enum.md",
+    "docs/1-fundamentos-rust/11-Tipos-de-estrutura-de-dados.md",
     "docs/devlog/posts/2026-12-04-teste.md",
     "docs/tags.md",
     "docs/Templates/Front devlog.md",
     "2026-12-04.md",
     "docs/Templates/footnotes.md",
     "docs/Templates/Template.md",
-    "docs/1-fundamentos-rust/Estruturas-de-dados/Enum.md",
     "docs/1-fundamentos-rust/UML/UML LLBRT.md",
     "docs/1-fundamentos-rust/Consolidação de aprendizado/Desafio.md",
     "docs/1-fundamentos-rust/1-Prints-e-comentarios.md",
@@ -218,7 +220,6 @@
     "docs/1-fundamentos-rust/8-Strings.md",
     "docs/1-fundamentos-rust/5-Lacos-de-repeticao.md",
     "docs/1-fundamentos-rust/4-Condicionais.md",
-    "docs/1-fundamentos-rust/0-index.md",
     "docs/1-fundamentos-rust/Estruturas-de-dados/Hashmap.md",
     "docs/1-fundamentos-rust/10-Borrowing.md",
     "target/debug/incremental/game_engine-0ij4w8pykx3og/s-horp998qxe-04fpxi5-08qclxh96v1bhpnabqmrzevwu/work-products.bin",
@@ -234,7 +235,6 @@
     "docs/1-fundamentos-rust/9-Ownership.md",
     "docs/trilha/index.md",
     "docs/Templates/UML.md",
-    "docs/1-fundamentos-rust/11-Tipos-de-estrutura-de-dados.md",
     "docs/1-fundamentos-rust/Estruturas-de-dados/Vector.md",
     "site/assets/images/favicon.png"
   ]

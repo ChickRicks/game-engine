@@ -64,8 +64,8 @@ plugins:
       blog_dir: devlog
       post_date_format: long
       post_url_format: "{date}/{slug}"
-      authors: true
-      authors_file: docs/devlog/.authors.yml
+      # authors: true
+      # authors_file: devlog/.authors.yml
       pagination_per_page: 10
   - tags
 
