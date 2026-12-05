@@ -6,6 +6,9 @@
     "criado": "date",
     "atualizado": "date",
     "modificado": "date",
-    "tipo": "multitext"
+    "tipo": "multitext",
+    "date": "date",
+    "categories": "multitext",
+    "authors": "multitext"
   }
 }

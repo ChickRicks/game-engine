@@ -1,20 +1,16 @@
 fn main(){
-	struct Teste2 {
+	struct Teste {
 		x: u32,
-		y: u64,
-		z: f64
+		y: u32,
+		z: String
 	}
-	let _w = Teste2{
-		x: 5,
-		y: 10,
-		z: 6.9
-	};
-	let mut u = Teste2{
+	let u = Teste {
 		x: 10,
-		y: 7,
-		z: 10.23
+		y: 20,
+		z: "true".to_string()
 	};
-	//w.x = 10; - Inválido: w não é uma variável mutável.
-	u.y = 80; // Válido, u é mutável.
-	println!("{} {} {}",u.x,u.y,u.z);
+	let v = Teste {
+		x: 20,
+		..u
+	};
 }

@@ -9,7 +9,7 @@ Binária: Cada nó possui, no máximo, dois filhos diretamente abaixo dele.
 BST: Um tipo específico de árvore, no qual filhos a esquerda são "Menores" comparado ao valor pai, e filhos a direita são "Maiores" comparado ao valor pai.
 Árvore binária de busca rubro negra esquerdista: Uma árvore binária de busca autobalanceável, com as seguintes propriedades:
 1. Nós possuem uma cor: preta ou vermelha.
-2. Nós vermelhos são necessariamente filhos de um nó preto, e sempre estão a esquerda
+2. Nós vermelhos são necessariamente filhos de um nó preto, e sempre estão a esquerda. Também possuem filhos exclusivamente pretos.
 3. O plano é ser autobalanceável equilibrando nós vermelhos e pretos para preservar a altura negra
 4. A altura negra de uma árvore é consistente pela árvore
 5. A raiz é sempre preta (para questões de autobalanceamento).

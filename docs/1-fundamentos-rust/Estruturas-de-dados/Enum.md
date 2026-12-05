@@ -1,10 +1,10 @@
 ---
-status: pendente
-criado: "2026-11-19"
-modificado: "2026-11-19"
+status: Em andamento
+criado: 2026-11-19
+modificado: 2026-12-04
 autor: ChickRicks
-tipo: 
-- aprendizado
+tipo:
+  - aprendizado
 ---
 # Enum
 
