@@ -3,6 +3,8 @@ status: Em andamento
 criado: 2026-11-02
 modificado: 2026-11-06
 autor: ChickRicks
+tipo: 
+- aprendizado
 ---
 # Strings
 

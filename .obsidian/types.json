@@ -5,6 +5,10 @@
     "tags": "tags",
     "criado": "date",
     "atualizado": "date",
-    "modificado": "date"
+    "modificado": "date",
+    "tipo": "multitext",
+    "date": "date",
+    "categories": "multitext",
+    "authors": "multitext"
   }
 }

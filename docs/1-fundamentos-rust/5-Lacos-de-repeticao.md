@@ -3,6 +3,8 @@ status: Em andamento
 criado: 2026-11-01
 modificado: 2026-11-05
 autor: ChickRicks
+tipo: 
+- aprendizado
 ---
 # Laços de repetição
 

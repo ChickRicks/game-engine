@@ -3,6 +3,11 @@ status: pendente
 criado: "{{date}}"
 modificado: "{{date}}"
 autor: ChickRicks
+tipo:
+  - aprendizado
+  - projeto
+  - implementação
+  - desafio
 ---
 # {{title}}
 
