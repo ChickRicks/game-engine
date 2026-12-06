@@ -15,7 +15,6 @@ theme:
     - navigation.sections
     - navigation.top
     - navigation.indexes
-    # navigation.expand removido (conflita com tabs)
     - search.suggest
     - search.highlight
     - content.code.copy
@@ -64,8 +63,8 @@ plugins:
       blog_dir: devlog
       post_date_format: long
       post_url_format: "{date}/{slug}"
-      # authors: true
-      # authors_file: devlog/.authors.yml
+      authors: true
+      authors_file: devlog/.authors.yml
       pagination_per_page: 10
   - tags
 
@@ -103,7 +102,8 @@ nav:
       - Traits: 1-fundamentos-rust/999-traits.md
       - Smart Pointers: 1-fundamentos-rust/999-smart-pointers.md
       - Consolidação de conhecimento:
-        - Ideia: D
+        - Ideia: 1-fundamentos-rust/Consolidacao-de-aprendizado/1-Desafio.md
+        - Funcionamento: 1-fundamentos-rust/Consolidacao-de-aprendizado/2-Funcionamento.md
     - Matemática para Gráficos:
       - Index: 2-matematica-graficos/index.md
       - Transformações Lineares: 2-matematica-graficos/transformacoes.md
