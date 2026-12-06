@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/devlog/posts/2026-12-04-teste.md",
+                "file": "docs/1-fundamentos-rust/Consolidacao-de-aprendizado/2-Funcionamento.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-04-teste"
+              "title": "2-Funcionamento"
             }
           }
         ]
@@ -200,11 +200,10 @@
   },
   "active": "a33c5cbda8e016e8",
   "lastOpenFiles": [
-    "docs/1-fundamentos-rust/Consolidacao-de-aprendizado/2-Funcionamento.md",
     "docs/devlog/posts/2026-12-04-teste.md",
+    "docs/1-fundamentos-rust/Consolidacao-de-aprendizado/2-Funcionamento.md",
     "docs/1-fundamentos-rust/Consolidacao-de-aprendizado/1-Desafio.md",
     "docs/1-fundamentos-rust/0-index.md",
-    "docs/devlog/posts/2026-12-04-teste.md",
     "docs/1-fundamentos-rust/Estruturas-de-dados/Enum.md",
     "docs/1-fundamentos-rust/11-Tipos-de-estrutura-de-dados.md",
     "docs/tags.md",
