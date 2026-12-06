@@ -197,8 +197,19 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "56a836a84eab3dbc",
+  "active": "f7baa59cd6de45ff",
   "lastOpenFiles": [
+    "docs/trilha/index.md",
+    "docs/trilha",
+    "docs/tags.md",
+    "docs/devlog/index.md",
+    "docs/devlog",
+    "docs/8-planos-futuros/Linguagem/index.md",
+    "docs/8-planos-futuros/index.md",
+    "docs/8-planos-futuros/Linguagem",
+    "docs/8-planos-futuros",
+    "docs/7-gui-engine/index.md",
+    "docs/7-gui-engine",
     "docs/1-fundamentos-rust/Estruturas-de-dados/Struct.md",
     "rust-toolchain.toml",
     "docs/Templates/footnotes.md",
@@ -214,11 +225,6 @@
     "docs/1-fundamentos-rust/2-Variaveis-e-constantes.md",
     "docs/1-fundamentos-rust/1-Prints-e-comentarios.md",
     "docs/1-fundamentos-rust/UML/UML Condicional.md",
-    "game-engine.code-workspace",
-    "target/debug/incremental/game_engine-1vgeeo43sk903/s-hoa3y4yt55-0ls0wq1-working/dep-graph.part.bin",
-    "target/debug/incremental/game_engine-1vgeeo43sk903/s-hoa3y4yt55-0ls0wq1-working/work-products.bin",
-    "target/debug/incremental/game_engine-1vgeeo43sk903/s-hoa3y4yt55-0ls0wq1-working/query-cache.bin",
-    "target/debug/incremental/game_engine-1vgeeo43sk903/s-hoa3y4yt55-0ls0wq1-working/dep-graph.bin",
     "docs/1-fundamentos-rust/Estruturas-de-dados/Hashmap.md",
     "docs/1-fundamentos-rust/3-Operadores.md",
     "docs/1-fundamentos-rust/6-Funcoes.md",
@@ -228,10 +234,6 @@
     "docs/1-fundamentos-rust/UML/UML LLBRT.md",
     "docs/1-fundamentos-rust/UML/UML Lacos.md",
     "docs/1-fundamentos-rust/Consolidação de aprendizado/Desafio.md",
-    "docs/1-fundamentos-rust/UML/UML Operadores.md",
-    "docs/1-fundamentos-rust/UML/UML Variáveis e constantes.md",
-    "docs/1-fundamentos-rust/UML/UML Print.md",
-    "Templates/UML.md",
-    "docs/1-fundamentos-rust/9-Ownership.md"
+    "docs/1-fundamentos-rust/UML/UML Operadores.md"
   ]
 }
