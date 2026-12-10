@@ -28,6 +28,7 @@ Para criar uma struct, usa a estrutura `struct NomeStruct {foo1: bar1,foo2: bar2
 ## Descoberta de testes
 - Os valores de uma struct não podem ser individualmente mutáveis, sendo um erro sintático, apenas a variável que contém a struct pode ser mutável (veja código 6).
 - Ao usar a estrutura `..foo` para copiar a struct, não tem forma de usar `.clone()` logo após para clonar os campos transferíveis sem usar um derive (`#[derive(Clone)]`)  (veja código 7).
+- Sem nenhuma interferência de traits, o valor de uma struct não pode conter um valor base (veja código 8).
 
 ## Códigos relacionados
 Código 1:
@@ -166,8 +167,25 @@ fn main(){
 	não funciona tentar clonar sem usar #[derive(Clone)]*/
 }
 ```
+Código 8:
+```rust hl_lines="7-12" linenums="1"
+fn main(){
+	struct Teste8{
+		x: i64,
+		y: u32,
+		z: bool
+	}
+	// Ao criar uma variável com a struct acima, nenhum valor é assumido.
+	/*let w = Teste8{
+		x: 10,
+		y: 90,
+	};
+	Inválido: valor de z não declarado (não possui um valor). */
+}
+```
 ## Links externos relacionados
-[w3school structs](https://www.w3schools.com/rust/rust_structs.php)
+- [w3school structs](https://www.w3schools.com/rust/rust_structs.php)
+- [Rust book Cap 5](https://doc.rust-lang.org/stable/book/ch05-01-defining-structs.html)
 ## Links
 - 👈 **Anterior:** [Hashmaps](Hashmap.md)
 - ➡️ **Próximo:** [Enums](Enum.md)

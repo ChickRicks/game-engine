@@ -1,16 +1,9 @@
 fn main(){
-	struct Teste {
-		x: u32,
-		y: u32,
-		z: String
-	}
-	let u = Teste {
-		x: 10,
-		y: 20,
-		z: "true".to_string()
+	let mut result: f64 = 0.0;
+	let mut i: f64 = 1.0;
+	while i < 1000000000000.0{
+		result += 1.0/(i as f64);
+		i += 1.0;
 	};
-	let v = Teste {
-		x: 20,
-		..u
-	};
+	println!("{}",result);
 }

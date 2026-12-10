@@ -7,6 +7,11 @@ repo_url: https://github.com/ChickRicks/game-engine
 repo_name: ChickRicks/game-engine
 edit_uri: edit/main/docs/
 
+exclude_docs: |
+  /Templates/
+  /1-fundamentos-rust/UML/
+
+
 theme:
   name: material
   language: pt-BR
@@ -76,7 +81,6 @@ extra_javascript:
 nav:
   - Início: index.md
   - Trilha: trilha/index.md
-
   - Estudos:
     - Fundamentos de Rust:
       - Index: 1-fundamentos-rust/0-index.md
@@ -98,9 +102,11 @@ nav:
         - Hashmap: 1-fundamentos-rust/Estruturas-de-dados/Hashmap.md
         - Structs: 1-fundamentos-rust/Estruturas-de-dados/Struct.md
         - Enums: 1-fundamentos-rust/Estruturas-de-dados/Enum.md
-      - Lifetimes: 1-fundamentos-rust/999-lifetimes.md
-      - Traits: 1-fundamentos-rust/999-traits.md
-      - Smart Pointers: 1-fundamentos-rust/999-smart-pointers.md
+        - Option: 1-fundamentos-rust/Estruturas-de-dados/Option.md
+      - Impl: 1-fundamentos-rust/12-Impl.md
+      - Traits: 1-fundamentos-rust/13-Traits.md
+      - Lifetimes: 1-fundamentos-rust/14-Lifetimes.md
+      - Smart Pointers: 1-fundamentos-rust/15-Smart-pointers.md
       - Consolidação de conhecimento:
         - Ideia: 1-fundamentos-rust/Consolidacao-de-aprendizado/1-Desafio.md
         - Funcionamento: 1-fundamentos-rust/Consolidacao-de-aprendizado/2-Funcionamento.md
@@ -117,7 +123,6 @@ nav:
       - Primeiro Triângulo: 4-gpu-wgpu/primeiro-triangulo.md
       - Shaders WGSL: 4-gpu-wgpu/shaders-wgsl.md
       - Texturas e Materiais: 4-gpu-wgpu/texturas.md
-
   - Motor:
     - Arquitetura de Motor:
       - Introdução: 5-arquitetura-motor/index.md
@@ -131,7 +136,11 @@ nav:
       - Introdução: 7-gui-engine/index.md
     - Planos Futuros:
       - Visão Geral: 8-planos-futuros/index.md
-      - Linguagem do Motor: 8-planos-futuros/linguagem/index.md
+      - Linguagem do Motor: 8-planos-futuros/Linguagem/index.md
+      - ARM:
+        - Visão Geral: 8-planos-futuros/ARM/index.md
+        - Engine funcional em ARM: 8-planos-futuros/ARM/Funcionamento-em-ARM.md
+        - Jogos Lançados em ARM: 8-planos-futuros/ARM/Lancamento-jogos-ARM.md
 
   - Devlog: devlog/index.md
   - Tags: tags.md
