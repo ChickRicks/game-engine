@@ -11,7 +11,7 @@ tipo:
 ## Resumo
 
 `println!(foo)` para print com quebra de linha, `print!("foo")` para prints sem a quebra, `//` para comentários de uma linha, `/* comentário */` para comentários de mais de uma linha.
-??? example "Ver UML — move vs. copy"
+??? example "Ver UML — Print"
 	```mermaid
 	flowchart TD
 		A["Código"] --> B["macro print"]

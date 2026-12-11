@@ -14,7 +14,7 @@ Estrutura de Variáveis e constantes.
 Variável imutável: `let foo = bar;`
 Variável mutável: `let mut foo = bar;`
 Constante: `const foo1: foo2 = bar;`, sendo foo2 o tipo da constante.
-??? example "UML exemplo de variáveis:"
+??? example "Ver UML - exemplo de variáveis:"
 	```mermaid
 	flowchart TD
 		A["Código"] --> B[let]

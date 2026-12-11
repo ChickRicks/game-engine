@@ -29,7 +29,7 @@ flowchart TD
 flowchart TD
 	A["Valor"] --> B{"Filho a esquerda preto e a direita vermelho?"}
 	B -- Sim --> C["Rotação a esquerda"]
-	B -- Não --> D{"Filho a esquerda que também possui filho vermelho a esquerda?"}
+	B -- Não --> D{"Filho a esquerda vermelho que também possui filho vermelho a esquerda?"}
 	C --> D
 	D -- Sim --> E["Rotação a direita"]
 	D -- Não --> F{"Possui dois filhos vermelhos?"}
