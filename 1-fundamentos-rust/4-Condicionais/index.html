@@ -3025,6 +3025,32 @@
 <p>Estrutura do ifs, if/else, else if e match
 if (completo): <code>if foo {bar} else if foo2 {bar2} else {bar3}</code>.
 match: <code>match foo { foo1 =&gt; bar1, ... _ =&gt; bar2}</code>.</p>
+<details class="example">
+<summary>Ver UML - if</summary>
+<pre class="mermaid"><code>flowchart TD
+    A["Código"] --&gt; B[If]
+    B --&gt; C{"Atinge a condição atual?"}
+    C -- Sim --&gt; D["Faz o código do caminho feito (if,else if ou else)."]
+    C -- Não --&gt; E{"Tem mais condicionais/else if"}
+    E -- Sim --&gt; C
+    E -- Não --&gt; F{"Possui um else?"}
+    F -- Sim --&gt; D
+    F -- Não --&gt; G["Código"]
+    D --&gt; G</code></pre>
+</details>
+<details class="example">
+<summary>Ver UML - match</summary>
+<pre class="mermaid"><code>flowchart TD
+    A["Código"] --&gt; B[match]
+    B --&gt; C{"O valor é igual ao valor do braço?"}
+    C -- Sim --&gt; D["Faz o código do caminho feito."]
+    C -- Não --&gt; E{"Possui mais braços?"}
+    E -- Sim --&gt; C
+    E -- Não --&gt; F{"Possui um _/todas as condições foram cobertas?"}
+    F -- Sim --&gt; D
+    F -- Não --&gt; G["Erro: match precisa cobrir todos os casos possíveis (visto em tempo de compilação)"]
+    D --&gt; H["Código"]</code></pre>
+</details>
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
 <ul>
 <li>ifs possuem estrutura: <code>if foo {foo} else if foo2 {foo2} ... else {foo3}</code> (veja código 1). </li>

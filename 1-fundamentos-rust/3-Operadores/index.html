@@ -3023,6 +3023,23 @@
 <h1 id="operadores">Operadores<a class="headerlink" href="#operadores" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
 <p>Operadores válidos: <code>+</code>, <code>-</code>, <code>/</code>, <code>*</code>, <code>%</code>, <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>,<code>&amp;</code>,<code>|</code>,<code>^</code>,<code>&lt;&lt;</code>,<code>&gt;&gt;</code>.</p>
+<details class="example">
+<summary>Veja UML - Operadores</summary>
+<pre class="mermaid"><code>flowchart TD
+    A["Código"] --&gt; B["Operação"]
+    B --&gt; C{"Possui a estrutura correta do operador?"}
+    C -- Sim --&gt; C2{"São do mesmo tipo? (i32 com i32, u64 com u64,etc)"}
+    C -- Não --&gt; E["Erro sintático"]
+    C2 -- Sim --&gt; D{"É um operador de atribuição?"}
+    C2 -- Não --&gt; C3["Erro de tipos diferentes"]
+    D -- Sim --&gt; D2{"Possui mutabilidade?"}
+    D -- Não --&gt; G["Retorna o resultado do valor"]
+    D2 -- Sim --&gt; F["Atribui ao operando, movendo ou calculando e depois passando"]
+    D2 -- Não --&gt; D3["Erro: Atribuição a variáveis imutáveis"]
+    F --&gt; H["Código"]
+    G --&gt; H["Código"]
+    I["O diagrama é montado para ser genérico, entenda qual operação está usando para saber o resultado."] ~~~ H</code></pre>
+</details>
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Operadores aritméticos (veja código 1):<ul>
