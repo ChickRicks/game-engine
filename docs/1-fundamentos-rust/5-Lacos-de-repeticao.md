@@ -15,7 +15,46 @@ Possuem 3:
 	`for foo in foo..foo{}` : loop dentro de um alcance definido
 `break` : para a função loop em questão
 `continue` : pula para a próxima iteração do loop
-
+	??? example "Ver UML - loop"
+	```mermaid
+	flowchart TD
+		A["Código"] --> B["loop"]
+		B --> C["Código interno"]
+		C --> D{"Encontra um break/é parado externamente?"}
+		D -- Sim, break --> E["Código"]
+		D -- Sim, interrupção --> F["Interrompe o programa"]
+		D -- Não --> G["Finaliza código interno"]
+		G --> C
+	```
+??? example "Ver UML - while"
+	```mermaid
+	flowchart TD
+		A["Código"] --> B["while"]
+		B --> C{"Atinge a condição do loop?"}
+		C -- Sim --> D["Executa código interno"]
+		C -- Não --> E["Código"]
+		D --> F{"Possui um break, continue ou é interrompido?"}
+		F -- Sim, break --> E
+		F -- Sim, continue --> C
+		F -- Sim, interrupção --> H["Interrompe o programa"]
+		F -- Não --> G["Finaliza o código interno"]
+		G --> C
+	```
+??? example "Ver UML - for"
+	```mermaid
+	flowchart TD
+		A["Código"] --> B["for"]
+		B --> C{"Está dentro do alcance montado?"}
+		C -- Sim --> D["Executa código interno"]
+		C -- Não --> F
+		D --> E{"Possui break,continue ou é interrompido?"}
+		E -- Sim, break --> F["Código"]
+		E -- Sim, continue --> G["Aumenta o iterador"]
+		G --> C
+		E -- Sim, interrompido --> H["Interrompe o programa"]
+		E -- Não --> I["Finaliza o código interno"]
+		I --> G
+	```
 ## Conteúdo
 - Existem 3 estruturas de laço de repetição: loop, while e for.
 - `loop{bar}` faz um loop infinito, sem nenhuma limitação de parar (veja código 1).

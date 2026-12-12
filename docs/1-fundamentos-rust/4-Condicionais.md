@@ -15,10 +15,10 @@ match: `match foo { foo1 => bar1, ... _ => bar2}`.
 ??? example "Ver UML - if"
 	```mermaid
 	flowchart TD
-		A["Código"] --> B[If]
+		A["Código"] --> B["if"]
 		B --> C{"Atinge a condição atual?"}
 		C -- Sim --> D["Faz o código do caminho feito (if,else if ou else)."]
-		C -- Não --> E{"Tem mais condicionais/else if"}
+		C -- Não --> E{"Tem mais condicionais/else if?"}
 		E -- Sim --> C
 		E -- Não --> F{"Possui um else?"}
 		F -- Sim --> D
@@ -28,14 +28,14 @@ match: `match foo { foo1 => bar1, ... _ => bar2}`.
 ??? example "Ver UML - match"
 	```mermaid
 	flowchart TD
-		A["Código"] --> B[match]
+		A["Código"] --> B["match"]
 		B --> C{"O valor é igual ao valor do braço?"}
 		C -- Sim --> D["Faz o código do caminho feito."]
 		C -- Não --> E{"Possui mais braços?"}
 		E -- Sim --> C
 		E -- Não --> F{"Possui um _/todas as condições foram cobertas?"}
 		F -- Sim --> D
-		F -- Não --> G["Erro: match precisa cobrir todos os casos possíveis (visto em tempo de compilação)"]
+		F -- Não --> G["Erro semântico: match precisa cobrir todos os casos possíveis (visto em tempo de compilação)"]
 		D --> H["Código"]
 	```
 ## Conteúdo

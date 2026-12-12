@@ -17,12 +17,12 @@ Constante: `const foo1: foo2 = bar;`, sendo foo2 o tipo da constante.
 ??? example "Ver UML - exemplo de variáveis:"
 	```mermaid
 	flowchart TD
-		A["Código"] --> B[let]
+		A["Código"] --> B["let"]
 		B --> C{"Escopo Global?"}
 		C -- Não --> D{"Nome de variável válido?"}
-		C -- Sim --> E["Erro: variáveis devem estar dentro de escopos não globais"]
+		C -- Sim --> E["Erro semântico: variáveis devem estar dentro de escopos não globais"]
 		D -- Sim --> F{"Possui mut? (afeta reatribuição futura, não a declaração de variáveis)"}
-		D -- Não --> G["Erro léxico"]
+		D -- Não --> G["Erro léxico: nome deve estar no formato aceito pelo rust."]
 		F -- Sim, mutável --> H{"Possui alguma especificação de tipo?"}
 		F -- Não, imutável --> H
 		H -- Não --> I{"Possui alguma atribuição de valor no escopo criado?"}
@@ -34,10 +34,10 @@ Constante: `const foo1: foo2 = bar;`, sendo foo2 o tipo da constante.
 ??? example "UML exemplo de constantes:"
 	```mermaid
 	flowchart TD
-		A["Código"] --> B[const]
+		A["Código"] --> B["const"]
 		B --> C{"Nome de constante válido?"}
 		C -- Sim --> D{"Possui especificação de tipo?"}
-		C -- Não --> E["Erro léxico"]
+		C -- Não --> E["Erro léxico: nome deve estar no formato aceito pelo rust."]
 		D -- Sim --> F{"Recebe valor no escopo criado?"}
 		D -- Não --> G["Erro semântico: constantes precisam de especificação de tipo (i32, por exemplo)"]
 		F -- Sim --> H["Salva seu valor no escopo atual"]

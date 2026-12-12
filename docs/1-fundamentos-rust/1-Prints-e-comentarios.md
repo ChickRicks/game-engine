@@ -14,7 +14,7 @@ tipo:
 ??? example "Ver UML — Print"
 	```mermaid
 	flowchart TD
-		A["Código"] --> B["macro print"]
+		A["Código"] --> B["Macro print"]
 		B --> C{"Tem Placeholder?"}
 		C -- Sim --> D["Substitui os valores de placeholder pelo valor ligado"]
 		C -- Não --> E["Imprime o Texto"]

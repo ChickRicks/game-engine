@@ -16,13 +16,13 @@ tipo:
 		A["Código"] --> B["Operação"]
 		B --> C{"Possui a estrutura correta do operador?"}
 		C -- Sim --> C2{"São do mesmo tipo? (i32 com i32, u64 com u64,etc)"}
-		C -- Não --> E["Erro sintático"]
+		C -- Não --> E["Erro sintático: estrutura do operador deve ser respeitado pelas regras do rust"]
 		C2 -- Sim --> D{"É um operador de atribuição?"}
-		C2 -- Não --> C3["Erro de tipos diferentes"]
+		C2 -- Não --> C3["Erro semântico: operações são feitas com valores do mesmo tipo"]
 		D -- Sim --> D2{"Possui mutabilidade?"}
 		D -- Não --> G["Retorna o resultado do valor"]
 		D2 -- Sim --> F["Atribui ao operando, movendo ou calculando e depois passando"]
-		D2 -- Não --> D3["Erro: Atribuição a variáveis imutáveis"]
+		D2 -- Não --> D3["Erro semântico: Atribuição a variáveis imutáveis"]
 		F --> H["Código"]
 		G --> H["Código"]
 		I["O diagrama é montado para ser genérico, entenda qual operação está usando para saber o resultado."] ~~~ H

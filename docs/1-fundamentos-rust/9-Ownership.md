@@ -10,7 +10,21 @@ tipo:
 
 ## Resumo
 Um valor possui apenas um dono, e pode emprestar a outras, sem deixar de ser dono.
-
+??? example "Ver UML Ownership"
+	```mermaid
+	flowchart TD
+		A["Código"] --> B["Atribuição"]
+		B --> C{"A variável chamada é dona?"}
+		C -- Sim --> D{"Possui .clone()?"}
+		C -- Não --> E["Erro semântico: domínio não disponível (visto em tempo de compilação)"]
+		D -- Sim --> D2["Copia o valor para a atribuição"]
+		D2 --> J
+		D -- Não -->  F{"Qual tipo é a variável atribuidora?"}
+		F -- Simples/Copy --> H["Copia o valor da variável atribuidora"]
+		F -- Complexa/Move --> I["Transfere o domínio da variável atribuidora"]
+		H --> J["Código"]
+		I --> J
+	```
 ## Conteúdo
 - Rust foi planejado para manter o uso de memória segura, sem uso de garbage collector de memória.
 - Um valor possui um único dono (veja código 1).

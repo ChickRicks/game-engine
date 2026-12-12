@@ -10,7 +10,33 @@ tipo:
 
 ## Resumo
 Estrutura completa: `fn foo(foo1: bar1) -> bar2{bar3}`. `return` para as funções que retornam algo.
-
+??? example "Ver UML - Criação de função"
+	```mermaid
+	flowchart TD
+		A["Código"] --> B["Nome da função"]
+		B --> B1{"Possui parâmetros?"}
+		B1 -- Sim --> C["Cria as variáveis no escopo da função"]
+		B1 -- Não --> D["Executa código interno"]
+		C --> D
+		D --> E{"Possui saída?"}
+		E -- Sim --> F{"Está retornando o valor/retornando o tipo correto?"}
+		E -- Não --> G["Finaliza a função"]
+		F -- Sim --> H["Retorna o valor"]
+		H --> G
+		F -- Não --> I["Erro semântico: precisa do retorno/retorno correto (visto em tempo de compilação)."]
+	```
+??? example "Ver UML - Chamado de função"
+	```mermaid
+	flowchart TD
+		A["Código"] --> B["Chamado de função"]
+		B --> C{"Chamado com as variáveis que pede (caso tenha)?"}
+		C -- Sim --> D["Executa o código da função"]
+		C -- Não --> E["Erro semântico: a função precisa receber os valores necessários (visto em tempo de compilação)"]
+		D --> F{"Possui saída?"}
+		F -- Sim --> G["Retorna o valor de retorno onde foi chamada"]
+		F -- Não --> H["Código"]
+		G --> H
+	```
 ## Conteúdo
 - Funções são recomendadas a usarem `snake_case`.
 - Função possui estrutura completa `fn foo(foo1) -> bar1{bar}`, parâmetros e retornos são opcionais (`foo1` e `bar1`)(veja código 1).

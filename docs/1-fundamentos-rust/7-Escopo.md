@@ -67,7 +67,7 @@ fn main(){
 	}
 }
 ```
-Código 4
+Código 4:
 ```rust hl_lines="2 4" linenums="1"
 fn main(){
 	let mut x = 10;
