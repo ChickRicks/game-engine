@@ -1461,7 +1461,7 @@
     
   
   
-    <span class="md-status md-status--pendente"></span>
+    <span class="md-status md-status--Em andamento"></span>
   
 
   
@@ -1500,6 +1500,13 @@
     
   </span>
   
+  
+    
+  
+  
+    <span class="md-status md-status--pendente"></span>
+  
+
   
 
       </a>
@@ -3034,7 +3041,7 @@ Constante: <code>const foo1: foo2 = bar;</code>, sendo foo2 o tipo da constante.
     C -- Não --&gt; D{"Nome de variável válido?"}
     C -- Sim --&gt; E["Erro semântico: variáveis devem estar dentro de escopos não globais"]
     D -- Sim --&gt; F{"Possui mut? (afeta reatribuição futura, não a declaração de variáveis)"}
-    D -- Não --&gt; G["Erro léxico: nome deve estar no formato aceito pelo rust."]
+    D -- Não --&gt; G["Erro sintático: nome deve estar no formato aceito pelo rust."]
     F -- Sim, mutável --&gt; H{"Possui alguma especificação de tipo?"}
     F -- Não, imutável --&gt; H
     H -- Não --&gt; I{"Possui alguma atribuição de valor no escopo criado?"}
@@ -3049,7 +3056,7 @@ Constante: <code>const foo1: foo2 = bar;</code>, sendo foo2 o tipo da constante.
     A["Código"] --&gt; B["const"]
     B --&gt; C{"Nome de constante válido?"}
     C -- Sim --&gt; D{"Possui especificação de tipo?"}
-    C -- Não --&gt; E["Erro léxico: nome deve estar no formato aceito pelo rust."]
+    C -- Não --&gt; E["Erro sintático: nome deve estar no formato aceito pelo rust."]
     D -- Sim --&gt; F{"Recebe valor no escopo criado?"}
     D -- Não --&gt; G["Erro semântico: constantes precisam de especificação de tipo (i32, por exemplo)"]
     F -- Sim --&gt; H["Salva seu valor no escopo atual"]
@@ -3062,8 +3069,8 @@ Constante: <code>const foo1: foo2 = bar;</code>, sendo foo2 o tipo da constante.
 <li>Para chamar a variável em um print, usa-se <code>{}</code>. (Veja código 1)</li>
 <li>Naturalmente, <code>let foo = bar;</code> criam variáveis que não mudam. (Veja código 1)</li>
 <li>Para variáveis que podem mudar facilmente, monta-se <code>let mut foo = bar;</code> (Veja código 1)</li>
-<li>Rust aceita inteiros, pontos flutuantes, caracteres, booleana, strings, entre outras estruturas. (veja código 2)</li>
-<li>Tem como deixar explícito o chamado de tipo de variável usando: <code>let foo: foo = bar;</code>.</li>
+<li>Rust aceita inteiros, pontos flutuantes, caracteres, booleanos, strings, entre outras estruturas. (veja código 2)</li>
+<li>Tem como deixar explícito a declaração de tipo de variável usando: <code>let foo: foo = bar;</code>.</li>
 <li>Tipos de variável: (veja código 2):<ul>
 <li>i32 ou i64: Números inteiros (-inf,+inf);</li>
 <li>u32 ou u64: Números naturais + 0 (0,+inf);</li>
@@ -3077,7 +3084,7 @@ Constante: <code>const foo1: foo2 = bar;</code>, sendo foo2 o tipo da constante.
 <li>Print aceita os dados mostrados (veja código 2).</li>
 <li>Constantes possuem estrutura <code>const foo: foo2 = bar;</code>, sendo que foo2 é o tipo de variável (veja código 3).</li>
 <li>A estrutura é obrigatória incluir o tipo da constante (veja código 3).</li>
-<li>Ideal usar letras maiúsculas para constantes, facilitam a diferenciação (veja código 3).</li>
+<li>Ideal usar letras maiúsculas para constantes, facilita a diferenciação (veja código 3).</li>
 <li>Variáveis podem produzir valores diferentes usando <code>foo as type</code>, sem mudar o tipo original da variável (veja código 4).</li>
 </ul>
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
@@ -3125,8 +3132,8 @@ Código 2:
 </span><a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">d</span><span class="p">:</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'g'</span><span class="p">;</span><span class="w"> </span><span class="c1">// Caracter único</span>
 </span><a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"String Fixa"</span><span class="p">;</span>
 </span><a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"String Mutável"</span><span class="p">.</span><span class="n">to_string</span><span class="p">();</span><span class="w"> </span><span class="c1">// Precisa de alguma forma para converter a string, veja em strings.</span>
-</span><a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="w">    </span><span class="c1">//let g: String = "Não funciona"; - Uma string mutável recebe uma string fixa</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">h</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w"> </span><span class="c1">// Booleano</span>
+</span><a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="hll"><span class="w">    </span><span class="c1">//let g: String = "Não funciona"; - Uma string mutável recebe uma string fixa</span>
+</span><a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">h</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w"> </span><span class="c1">// Booleano</span>
 </span><a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} {} {} {} {} {} {}"</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">h</span><span class="p">);</span><span class="w"> </span><span class="c1">// Printa -1 2 57.98 g String Fixa String Mutável false\n</span>
 <a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>

@@ -764,10 +764,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#descoberta-de-teste" class="md-nav__link">
+  <a href="#descoberta-de-testes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Descoberta de teste
+        Descoberta de testes
       
     </span>
   </a>
@@ -1461,7 +1461,7 @@
     
   
   
-    <span class="md-status md-status--pendente"></span>
+    <span class="md-status md-status--Em andamento"></span>
   
 
   
@@ -1500,6 +1500,13 @@
     
   </span>
   
+  
+    
+  
+  
+    <span class="md-status md-status--pendente"></span>
+  
+
   
 
       </a>
@@ -2957,10 +2964,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#descoberta-de-teste" class="md-nav__link">
+  <a href="#descoberta-de-testes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Descoberta de teste
+        Descoberta de testes
       
     </span>
   </a>
@@ -3022,35 +3029,36 @@
 
 <h1 id="prints-e-comentarios">Prints e Comentários<a class="headerlink" href="#prints-e-comentarios" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
-<p><code>println!(foo)</code> para print com quebra de linha, <code>print!("foo")</code> para prints sem a quebra, <code>//</code> para comentários de uma linha, <code>/* comentário */</code> para comentários de mais de uma linha.</p>
+<p><code>println!("foo")</code> para print com quebra de linha, <code>print!("foo")</code> para prints sem a quebra, <code>//</code> para comentários de uma linha, <code>/* comentário */</code> para comentários de muitas linhas.</p>
 <details class="example">
 <summary>Ver UML — Print</summary>
 <pre class="mermaid"><code>flowchart TD
     A["Código"] --&gt; B["Macro print"]
-    B --&gt; C{"Tem Placeholder?"}
-    C -- Sim --&gt; D["Substitui os valores de placeholder pelo valor ligado"]
-    C -- Não --&gt; E["Imprime o Texto"]
-    D --&gt; C
-    E --&gt; F{"Qual macro de print?"}
-    F -- println --&gt; G["Imprime em stdout + uma quebra de linha"]
-    F -- print --&gt; H["Imprime em stdout"]
-    G --&gt; I["Código"]
-    H --&gt; I</code></pre>
+    B --&gt; C{"Qual macro de print?"}
+    C -- println --&gt; D["No fim, insere um caracter de quebra de linha (\n)"]
+    C -- print --&gt; E["Escreve o texto normal"]
+    D --&gt; F{"Possui placeholder?"}
+    E --&gt; F
+    F -- Sim --&gt; G["Substitui o valor no placeholder"]
+    G --&gt; F
+    F -- Não --&gt; I["Printa em stdout o texto"]
+    I --&gt; J["Código"]
+    K["Nota: para colocar {} no texto, precisa ser 2 deles ({{}})"] ~~~ J</code></pre>
 </details>
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>println!("Conteúdo");</code> : print com quebra de linha (veja código 1).</li>
 <li><code>print!("Conteúdo");</code> : print sem quebra de linha (veja código 1).</li>
 <li>Mais de um print possível, incluindo intercalado.</li>
-<li>Não serão ignorados espaços brancos dentro da palavra chave, mas dentro de conteúdo de string funciona (<code>Cont\neúdo</code> funciona, e ele considera o texto com uma quebra de linha).</li>
+<li>Não serão ignorados espaços brancos dentro da palavra-chave, mas dentro de conteúdo de string funciona (<code>Cont\neúdo</code> funciona, e ele considera o texto com uma quebra de linha).</li>
 <li>Ter uma "!" em print! e println! demonstram ser macros.</li>
 <li>String do rust entende caracteres funcionais (\n para quebra de linha, \0 para byte nulo, etc).</li>
-<li>Comentários de linha única têm "//" (Veja código 2).</li>
+<li>Comentários de linha única têm "//" (veja código 2).</li>
 <li>Comentários de muitas linhas têm <code>/*</code> de começo e <code>*/</code> no final (veja código 2).</li>
 </ul>
-<h2 id="descoberta-de-teste">Descoberta de teste<a class="headerlink" href="#descoberta-de-teste" title="Permanent link">&para;</a></h2>
+<h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>print!\n("Conteúdo");</code> funciona normalmente, isso não quebra a palavra chave (veja código 3).</li>
+<li><code>print!\n("Conteúdo");</code> funciona normalmente, isso não quebra a palavra-chave (veja código 3).</li>
 <li>Parênteses obrigatórios (<code>println!("Conteúdo");</code> funciona, <code>println!"Conteúdo";</code> não, nem <code>println!</code> (veja código 4).</li>
 </ul>
 <h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>

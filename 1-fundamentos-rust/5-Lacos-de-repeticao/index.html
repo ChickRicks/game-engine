@@ -1461,7 +1461,7 @@
     
   
   
-    <span class="md-status md-status--pendente"></span>
+    <span class="md-status md-status--Em andamento"></span>
   
 
   
@@ -1500,6 +1500,13 @@
     
   </span>
   
+  
+    
+  
+  
+    <span class="md-status md-status--pendente"></span>
+  
+
   
 
       </a>
@@ -3022,21 +3029,23 @@
 
 <h1 id="lacos-de-repeticao">Laços de repetição<a class="headerlink" href="#lacos-de-repeticao" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
-<p>Possuem 3:
+<p>Possuem 3 estruturas:
     <code>loop{}</code> : loop infinito, parado apenas com break ou parando o código
-    <code>while(foo){}</code> : loop acontece enquanto a condição estiver correta
+    <code>while foo{}</code> : loop acontece enquanto a condição estiver correta
     <code>for foo in foo..foo{}</code> : loop dentro de um alcance definido
-<code>break</code> : para a função loop em questão
-<code>continue</code> : pula para a próxima iteração do loop
-    ??? example "Ver UML - loop"
-    <pre class="mermaid"><code>flowchart TD
+<code>break</code> : para o laço em questão
+<code>continue</code> : pula para a próxima iteração do loop</p>
+<details class="example">
+<summary>Ver UML - loop</summary>
+<pre class="mermaid"><code>flowchart TD
     A["Código"] --&gt; B["loop"]
     B --&gt; C["Código interno"]
     C --&gt; D{"Encontra um break/é parado externamente?"}
     D -- Sim, break --&gt; E["Código"]
     D -- Sim, interrupção --&gt; F["Interrompe o programa"]
     D -- Não --&gt; G["Finaliza código interno"]
-    G --&gt; C</code></pre></p>
+    G --&gt; C</code></pre>
+</details>
 <details class="example">
 <summary>Ver UML - while</summary>
 <pre class="mermaid"><code>flowchart TD
@@ -3073,7 +3082,7 @@
 <li>Um <code>break</code> faz com que o laço seja interrompido (Veja código 1).</li>
 <li>Caso não coloque uma condição de parada dentro com um <code>break</code>, ele precisa ser parado com ctrl + c.</li>
 <li><code>loop{bar}</code> pode ser usado como uma "função" de variável, usando o break como um return (veja código 2).</li>
-<li><code>while(foo) {bar}</code> faz o loop até a condição ser falsa (veja código 3).</li>
+<li><code>while foo {bar}</code> faz o loop até a condição ser falsa (veja código 3).</li>
 <li>Caso a condição seja inicialmente falsa, ele não começa (veja código 3).</li>
 <li>Além da condição ser falsa, também pode ser parada por um break (veja código 4).</li>
 <li><code>continue</code> faz com que o resto do while seja ignorado, mas continua funcionando (veja código 4).</li>
@@ -3086,11 +3095,11 @@
 </ul>
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Possui prioridade  de execução de cima pra baixo. <code>breaks</code> barram o que ia acontecer depois, e <code>continue</code> reverifica a condição, sem olhar o resto do corpo (veja código 7).</li>
+<li>Possuem prioridade  de execução de cima pra baixo. <code>breaks</code> barram o que ia acontecer depois, e <code>continue</code> reverifica a condição, sem olhar o resto do corpo (veja código 7).</li>
 <li>No <code>for</code>, <code>foo1</code> e <code>foo2</code> podem ser variáveis criadas anteriormente (veja código 8).</li>
-<li><code>foo1</code> e <code>foo2</code> do <code>for</code> é válido usar caracteres, e ele segue a ordem da tabela ASCII (veja código 9).</li>
-<li><code>for</code> pede previsibilidade, enquanto <code>while</code> se comporta melhor com condições finais incertas (como arrays de tamanho não conhecido).</li>
-<li><code>for</code> cria a variável que usará de incremento.</li>
+<li><code>foo1</code> e <code>foo2</code> do <code>for</code> é válido usar caracteres, e ele segue a ordem da tabela Unicode (veja código 9).</li>
+<li><code>for</code> pede previsibilidade, enquanto <code>while</code> se comporta melhor com condições finais incertas (como estruturas de tamanho variável).</li>
+<li><code>for</code> cria a variável que será usada como incremento.</li>
 </ul>
 <h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>
 <p>Código 1:
@@ -3114,7 +3123,7 @@
 </span><a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="hll"><span class="w">        </span><span class="p">}</span>
 </span><a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="hll"><span class="w">    </span><span class="p">}</span>
 </span><a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="w">    </span><span class="k">loop</span><span class="p">{</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Isso printa infinitamente"</span><span class="p">);</span><span class="w"> </span><span class="c1">// Tem que parar o programa para parar essa função</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Vai printar infinitamente"</span><span class="p">);</span><span class="w"> </span><span class="c1">// Tem que parar o programa para parar esse loop</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -3151,7 +3160,7 @@ Código 3:
 <span class="normal"><a href="#__codelineno-2-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="hll"><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">{</span>
-</span><a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="hll"><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Vai printar de 0 a 9,com \n entre cada um  </span>
+</span><a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="hll"><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Vai printar de 0 a 9, com \n entre cada um </span>
 </span><a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </span><a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="hll"><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">{</span>
@@ -3205,12 +3214,12 @@ Código 5:
 <a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">10</span><span class="p">{</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="hll"><span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">result</span><span class="p">);</span><span class="w"> </span><span class="c1">// vai printar de 1 a 10, com quebra de linha entre cada um.</span>
+</span><a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">result</span><span class="p">);</span><span class="w"> </span><span class="c1">// vai printar de 1 a 10, com quebra de linha entre cada uma.</span>
 </span><a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="hll"><span class="w">    </span><span class="p">}</span>
 </span><a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="w">    </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="hll"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..=</span><span class="mi">10</span><span class="p">{</span>
 </span><a id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="hll"><span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><a id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">result</span><span class="p">);</span><span class="w"> </span><span class="c1">// vai printar de 1 a 11, com quebra de linha entre cada um.</span>
+</span><a id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">result</span><span class="p">);</span><span class="w"> </span><span class="c1">// vai printar de 1 a 11, com quebra de linha entre cada uma.</span>
 </span><a id="__codelineno-4-11" name="__codelineno-4-11"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-4-12" name="__codelineno-4-12"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -3262,28 +3271,28 @@ Código 7:
 <span class="normal"><a href="#__codelineno-6-26">26</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">    </span><span class="k">loop</span><span class="p">{</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Não printa, break acontece antes.</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="hll"><span class="w">        </span><span class="k">break</span><span class="p">;</span>
+</span><a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Não printa, break acontece antes.</span>
 </span><a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="kc">true</span><span class="p">{</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">{</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="hll"><span class="w">            </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// Nada abaixo que está dentro do while vai acontecer quando x for 1.</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="hll"><span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="hll"><span class="w">            </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// Nada abaixo que está dentro do while vai acontecer quando x for 1.</span>
 </span><a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="w">        </span><span class="p">}</span>
 <a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Esse printa depois de x não for 1.</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Esse nunca printa (depois do break).</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a><span class="hll"><span class="w">        </span><span class="k">break</span><span class="p">;</span>
+</span><a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Esse nunca printa (depois do break).</span>
 </span><a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">10</span><span class="p">{</span>
 <a id="__codelineno-6-17" name="__codelineno-6-17"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">{</span>
-<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<a id="__codelineno-6-19" name="__codelineno-6-19"></a><span class="hll"><span class="w">            </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// Nada abaixo que está dentro do for vai acontecer quando i for 0.</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="hll"><span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><a id="__codelineno-6-19" name="__codelineno-6-19"></a><span class="hll"><span class="w">            </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// Nada abaixo que está dentro do for vai acontecer quando i for 0.</span>
 </span><a id="__codelineno-6-20" name="__codelineno-6-20"></a><span class="w">        </span><span class="p">}</span>
 <a id="__codelineno-6-21" name="__codelineno-6-21"></a><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Esse vai printar quando i não for 0.</span>
-<a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-6-23" name="__codelineno-6-23"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Esse nunca vai printar (depois do break).</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="hll"><span class="w">        </span><span class="k">break</span><span class="p">;</span>
+</span><a id="__codelineno-6-23" name="__codelineno-6-23"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Esse nunca vai printar (depois do break).</span>
 </span><a id="__codelineno-6-24" name="__codelineno-6-24"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-6-25" name="__codelineno-6-25"></a><span class="w">    </span><span class="c1">// Código vai gerar warnings porque não alcança o que foi falado.</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25"></a><span class="w">    </span><span class="c1">// Código vai gerar warnings porque o break interrompe as funções não feitas.</span>
 <a id="__codelineno-6-26" name="__codelineno-6-26"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 8:
@@ -3332,7 +3341,7 @@ Código 9:
 </code></pre></div></td></tr></table></div></p>
 <h2 id="links-externos-relacionados">Links externos relacionados<a class="headerlink" href="#links-externos-relacionados" title="Permanent link">&para;</a></h2>
 <ul>
-<li>De <a href="https://www.w3schools.com/rust/rust_loops.php">w3school loops</a> Até <a href="https://www.w3schools.com/rust/rust_loops_for.php">w3school for loops</a></li>
+<li>De <a href="https://www.w3schools.com/rust/rust_loops.php">w3schools loops</a> até <a href="https://www.w3schools.com/rust/rust_loops_for.php">w3schools for loops</a></li>
 </ul>
 <h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">&para;</a></h2>
 <ul>

@@ -1461,7 +1461,7 @@
     
   
   
-    <span class="md-status md-status--pendente"></span>
+    <span class="md-status md-status--Em andamento"></span>
   
 
   
@@ -1500,6 +1500,13 @@
     
   </span>
   
+  
+    
+  
+  
+    <span class="md-status md-status--pendente"></span>
+  
+
   
 
       </a>
@@ -3022,7 +3029,7 @@
 
 <h1 id="operadores">Operadores<a class="headerlink" href="#operadores" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
-<p>Operadores válidos: <code>+</code>, <code>-</code>, <code>/</code>, <code>*</code>, <code>%</code>, <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>,<code>&amp;</code>,<code>|</code>,<code>^</code>,<code>&lt;&lt;</code>,<code>&gt;&gt;</code>.</p>
+<p>Operadores válidos: <code>+</code>, <code>-</code>, <code>/</code>, <code>*</code>, <code>%</code>, <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>, <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>.</p>
 <details class="example">
 <summary>Veja UML - Operadores</summary>
 <pre class="mermaid"><code>flowchart TD
@@ -3052,11 +3059,11 @@
 </li>
 <li>Operadores de atribuição (veja código 2):<ul>
 <li><code>=</code> : Move o valor da direita para a esquerda em casos de variáveis complexas, ou copia em caso de variáveis simples (<code>foo = bar</code>);</li>
-<li><code>+=</code> : Some o valor da esquerda ao da direita, e depois salva o valor (<code>foo += bar</code> = <code>foo = foo + bar</code>);</li>
-<li><code>-=</code> : Subtraia o valor da direita ao da esquerda, e depois salva o valor (<code>foo -= bar</code> = <code>foo = foo - bar</code>);</li>
+<li><code>+=</code> : Some o valor da esquerda pelo da direita, e depois salva o valor (<code>foo += bar</code> = <code>foo = foo + bar</code>);</li>
+<li><code>-=</code> : Subtraia o valor da direita do da esquerda, e depois salva o valor (<code>foo -= bar</code> = <code>foo = foo - bar</code>);</li>
 <li><code>*=</code> : Multiplique o valor da esquerda pelo da direita, e depois salva o valor (<code>foo *= bar</code> = <code>foo = foo * bar</code>);</li>
 <li><code>/=</code> : Divida o valor da esquerda pelo da direita, e depois salva o valor (<code>foo /= bar</code> = <code>foo = foo/bar</code>);</li>
-<li><code>%=</code> : Faça o módulo da esquerda ao da direita, e depois salva o valor (<code>foo %= bar</code> = <code>foo = foo % bar</code>);</li>
+<li><code>%=</code> : Faça o módulo da esquerda pelo da direita, e depois salva o valor (<code>foo %= bar</code> = <code>foo = foo % bar</code>);</li>
 </ul>
 </li>
 <li>Operadores Comparadores (veja código 3):<ul>
@@ -3084,7 +3091,7 @@
 </li>
 <li>Se a parte esquerda de <code>&amp;&amp;</code> for falsa, ela retorna falso, sem avaliação da direita (veja código 6).</li>
 <li>Se a parte esquerda de <code>||</code> for verdadeira, ela retorna verdadeiro, sem avaliação da direita (veja código 6).</li>
-<li>Ao criar variáveis, ela pode receber uma expresão para resolver, e receber o resultado da expressão. (veja código 7).</li>
+<li>Ao criar variáveis, ela pode receber uma expressão para resolver, e receber o resultado da expressão. (veja código 7).</li>
 <li>Operações podem apenas acontecer entre os mesmos tipos (i32 para i32, por exemplo) (veja código 8).</li>
 </ul>
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
@@ -3146,7 +3153,7 @@ Código 3:
 </span><a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retorna false, y não é menor que x</span>
 </span><a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retorna false, x não é maior ou igual a y</span>
 </span><a id="__codelineno-2-11" name="__codelineno-2-11"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retorna true, x é menor ou igual a y</span>
-</span><a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="w">    </span><span class="c1">// Como o resultado das comparações não está sendo aplicada, ele retorna um warning ao compilar esse código</span>
+</span><a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="w">    </span><span class="c1">// Como o resultado das comparações não está sendo aplicado, ele retorna um warning ao compilar esse código</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 4:
@@ -3173,7 +3180,7 @@ Código 4:
 </span><a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retorna false, y é falso</span>
 </span><a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="hll"><span class="w">    </span><span class="o">!</span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retorna false, x é verdadeiro</span>
 </span><a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="hll"><span class="w">    </span><span class="o">!</span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retorna true, y é falso</span>
-</span><a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="w">    </span><span class="c1">// Como o resultado das operações não está sendo aplicada, ele retorna um warning ao compilar esse código</span>
+</span><a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="w">    </span><span class="c1">// Como o resultado das operações não está sendo aplicado, ele retorna um warning ao compilar esse código</span>
 <a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 5:
@@ -3192,9 +3199,9 @@ Código 5:
 <a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retorna 1, só possuem o 1 em comum</span>
 </span><a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retorna 13, possuem 1,4 e 8 como 1</span>
 </span><a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retorna 12, possuem 4 e 8 como 1 exclusivos, e 1 como 1 em conjunto.</span>
-</span><a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="hll"><span class="w">    </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// x anda para esquerda 1 vez e vira 18.</span>
-</span><a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="hll"><span class="w">    </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// y anda para direita 1 vez, e vira 2.</span>
-</span><a id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="w">    </span><span class="c1">// Como o resultado das operações não está sendo aplicada, ele retorna um warning ao compilar esse código</span>
+</span><a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// x anda para esquerda 1 vez e vira 18.</span>
+</span><a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// y anda para direita 1 vez, e vira 2.</span>
+</span><a id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="w">    </span><span class="c1">// Como o resultado das operações não está sendo aplicado, ele retorna um warning ao compilar esse código</span>
 <a id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 6:
@@ -3209,11 +3216,11 @@ Código 6:
 <span class="normal"><a href="#__codelineno-5-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Pede investigação do lado direito, x é verdadeiro e retorna false</span>
-</span><a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="c1">// Não pede investigação, y já é falso e retorna false</span>
-</span><a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="c1">// Pede investigação do lado direito, y é falso e retorna true</span>
-</span><a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Não pede investigação, x já é verdadeiro e retorna true</span>
-</span><a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">    </span><span class="c1">// Como o resultado das operações não está sendo aplicada, ele retorna um warning ao compilar esse código</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Avalia o lado direito, x é verdadeiro e retorna false</span>
+</span><a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="c1">// Não avalia, y já é falso e retorna false</span>
+</span><a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="c1">// Avalia o lado direito, y é falso e retorna true</span>
+</span><a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Não avalia, x já é verdadeiro e retorna true</span>
+</span><a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">    </span><span class="c1">// Como o resultado das operações não está sendo aplicado, ele retorna um warning ao compilar esse código</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 7:
@@ -3255,7 +3262,7 @@ Código 9:
 </ul>
 <h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">&para;</a></h2>
 <ul>
-<li>👈 <strong>Anterior:</strong> <a href="../2-Variaveis-e-constantes/">Variáveis e Constantes</a></li>
+<li>👈 <strong>Anterior:</strong> <a href="../2-Variaveis-e-constantes/">Variáveis e constantes</a></li>
 <li>➡️ <strong>Próximo:</strong> <a href="../4-Condicionais/">Condicionais</a></li>
 </ul>
 
