@@ -13,6 +13,23 @@ Ao usar domínio, traduza para ownership. Ao usar emprestar, traduza para borrow
 
 ## Resumo
 Pode-se passar a referência de valor de um dono para outra variável sem passar transferência usando `&`, que também precisa de um `mut` próprio para ser mutável, na estrutura `let mut foo = &mut bar`, sendo `bar` mutável.
+??? example "Ver UML - Criação de empréstimo"
+	```mermaid
+	flowchart TD
+		A["Código"] --> B["Criação de empréstimo"]
+		B --> C{"Qual tipo de referência?"}
+		C -- Imutável --> D{"Possui algum borrowing mutável anterior?"}
+		D -- Sim --> D2["Erro semântico: apenas referências imutáveis devem existir (caso tenha)"]
+		D -- Não --> F["Passa a referência para a variável"]
+		C -- Mutável --> E{"Possui algum borrowing anterior?"}
+		E -- Sim --> E2["Erro Semântico: não pode haver outras referências para ter uma referência mutável"]
+		E -- Não --> G{"A variável referenciada é mutável?"}
+		G -- Sim --> F
+		G -- Não --> I["Erro semântico: a variável referenciada precisa ser mutável"]
+		F --> J["Código"]
+		K["Nota: os erros são de compilação"] ~~~ J
+		L["Nota: isso não cobre alguns casos abaixo, bom ler para ter nota"] ~~~ C
+	```
 
 ## Conteúdo
 - Referenciar é olhar o valor sem transferir o domínio.
