@@ -1,7 +1,5 @@
 # CONTEXTO: Revisão de notas de estudo de Rust (Projeto: Game Engine)
 
-> Cole este arquivo no início de uma nova conversa com o Lumo para retomar as revisões no mesmo nível de qualidade desta conversa.
-
 ## Quem sou / Objetivo
 
 Sou o ChickRicks, estudando Rust para desenvolver uma game engine. Escrevo anotações de estudo no **Obsidian** e publico num site via **MkDocs Material + GitHub Pages**. Você vai revisar meus arquivos `.md` em busca de **erros técnicos de Rust e de formatação**. Vou enviar os arquivos, colados na mensagem (não acesse meu site — extrações anteriores me deram conteúdo incompleto e geraram falsos positivos).
@@ -49,7 +47,7 @@ Nota: no arquivo de Borrowing existe uma subseção `## Para conveniência:` (gl
 3. **`hl_lines=""` vazio** em snippet novo (6, 7 originais)
 4. **"Código x" sem renumerar** (arquivos 2 e 6 originais; tenho script de renumeração, mas pode escapar)
 5. **Literal negativo × tipo unsigned** (`u32 * -2` — arquivo 6)
-6. **`loop()` com parênteses** e **`=` vs `==` em condição** (5 original)
+6. **`loop()` com parênteses** e **` =` vs ` ==` em condição** (5 original)
 7. **Fechar `}` / `*/`** esquecidos ao editar snippet (código 2 do 10, código 5 do 10 original)
 8. **Trocar quem empresta por quem é emprestado** nos comentários ("x não está emprestando" quando é y que empresta de x)
 

@@ -1,7 +1,7 @@
 ---
 status: Em andamento
-criado: 2026/11/01
-modificado: 2026-11-08
+criado: 2026-11-01
+modificado: 2026-12-13
 autor: ChickRicks
 tipo: 
 - aprendizado
@@ -9,7 +9,7 @@ tipo:
 # Operadores
 
 ## Resumo
- Operadores válidos: `+`, `-`, `/`, `*`, `%`, ` =`, `+=`, `-=`, `*=`, `/=`, `%=`, ` ==`, `!=`, `>`, `<`, `>=`, `<=`, `&&`, `||`, `!`,`&`,`|`,`^`,`<<`,`>>`.
+ Operadores válidos: `+`, `-`, `/`, `*`, `%`, ` =`, `+=`, `-=`, `*=`, `/=`, `%=`, ` ==`, `!=`, `>`, `<`, `>=`, `<=`, `&&`, `||`, `!`, `&`, `|`, `^`, `<<`, `>>`.
 ??? example "Veja UML - Operadores"
 	```mermaid
 	flowchart TD
@@ -37,11 +37,11 @@ tipo:
 	- `%` : Resto da divisão/módulo (`foo%foo2`);
 - Operadores de atribuição (veja código 2):
 	- ` = ` : Move o valor da direita para a esquerda em casos de variáveis complexas, ou copia em caso de variáveis simples (`foo = bar`);
-	- `+=` : Some o valor da esquerda ao da direita, e depois salva o valor (`foo += bar` = `foo = foo + bar`);
-	- `-=` : Subtraia o valor da direita ao da esquerda, e depois salva o valor (`foo -= bar` = `foo = foo - bar`);
+	- `+=` : Some o valor da esquerda pelo da direita, e depois salva o valor (`foo += bar` = `foo = foo + bar`);
+	- `-=` : Subtraia o valor da direita do da esquerda, e depois salva o valor (`foo -= bar` = `foo = foo - bar`);
 	- `*=` : Multiplique o valor da esquerda pelo da direita, e depois salva o valor (`foo *= bar` = ` foo = foo * bar`);
 	- `/=` : Divida o valor da esquerda pelo da direita, e depois salva o valor (`foo /= bar` = `foo = foo/bar`);
-	- `%=` : Faça o módulo da esquerda ao da direita, e depois salva o valor (`foo %= bar` = `foo = foo % bar`);
+	- `%=` : Faça o módulo da esquerda pelo da direita, e depois salva o valor (`foo %= bar` = `foo = foo % bar`);
 - Operadores Comparadores (veja código 3):
 	-  ` == ` : Igualdade entre os 2 (`foo == foo`);
 	- `!=` : Diferenças entre os 2 (`foo != foo`);
@@ -61,7 +61,7 @@ tipo:
 	- `>>` -> Shift de valor a direita (`foo >> bar`);
 - Se a parte esquerda de `&&` for falsa, ela retorna falso, sem avaliação da direita (veja código 6).
 - Se a parte esquerda de `||` for verdadeira, ela retorna verdadeiro, sem avaliação da direita (veja código 6).
-- Ao criar variáveis, ela pode receber uma expresão para resolver, e receber o resultado da expressão. (veja código 7).
+- Ao criar variáveis, ela pode receber uma expressão para resolver, e receber o resultado da expressão. (veja código 7).
 - Operações podem apenas acontecer entre os mesmos tipos (i32 para i32, por exemplo) (veja código 8).
 
 ## Descoberta de testes
@@ -101,7 +101,7 @@ fn main(){
 	y < x; // Retorna false, y não é menor que x
 	x >= y; // Retorna false, x não é maior ou igual a y
 	x <= y; // Retorna true, x é menor ou igual a y
-	// Como o resultado das comparações não está sendo aplicada, ele retorna um warning ao compilar esse código
+	// Como o resultado das comparações não está sendo aplicado, ele retorna um warning ao compilar esse código
 }
 ```
 Código 4:
@@ -117,7 +117,7 @@ fn main(){
 	y || y; // Retorna false, y é falso
 	!x; // Retorna false, x é verdadeiro
 	!y; // Retorna true, y é falso
-	// Como o resultado das operações não está sendo aplicada, ele retorna um warning ao compilar esse código
+	// Como o resultado das operações não está sendo aplicado, ele retorna um warning ao compilar esse código
 }
 ```
 Código 5:
@@ -128,9 +128,9 @@ fn main(){
 	x & y; // Retorna 1, só possuem o 1 em comum
 	x | y; // Retorna 13, possuem 1,4 e 8 como 1
 	x ^ y; // Retorna 12, possuem 4 e 8 como 1 exclusivos, e 1 como 1 em conjunto.
-	(x << 1); // x anda para esquerda 1 vez e vira 18.
-	(y >> 1); // y anda para direita 1 vez, e vira 2.
-	// Como o resultado das operações não está sendo aplicada, ele retorna um warning ao compilar esse código
+	x << 1; // x anda para esquerda 1 vez e vira 18.
+	y >> 1; // y anda para direita 1 vez, e vira 2.
+	// Como o resultado das operações não está sendo aplicado, ele retorna um warning ao compilar esse código
 }
 ```
 Código 6:
@@ -138,11 +138,11 @@ Código 6:
 fn main(){
 	let x = true;
 	let y = false;
-	x && y; // Pede investigação do lado direito, x é verdadeiro e retorna false
-	y && x; // Não pede investigação, y já é falso e retorna false
-	y || x; // Pede investigação do lado direito, y é falso e retorna true
-	x || y; // Não pede investigação, x já é verdadeiro e retorna true
-	// Como o resultado das operações não está sendo aplicada, ele retorna um warning ao compilar esse código
+	x && y; // Avalia o lado direito, x é verdadeiro e retorna false
+	y && x; // Não avalia, y já é falso e retorna false
+	y || x; // Avalia o lado direito, y é falso e retorna true
+	x || y; // Não avalia, x já é verdadeiro e retorna true
+	// Como o resultado das operações não está sendo aplicado, ele retorna um warning ao compilar esse código
 }
 ```
 Código 7:
@@ -174,5 +174,5 @@ fn main(){
 - [w3schools operators](https://www.w3schools.com/rust/rust_operators.php) e [w3schools booleans](https://www.w3schools.com/rust/rust_booleans.php).
 
 ## Links
-- 👈 **Anterior:** [Variáveis e Constantes](2-Variaveis-e-constantes.md)
+- 👈 **Anterior:** [Variáveis e constantes](2-Variaveis-e-constantes.md)
 - ➡️ **Próximo:** [Condicionais](4-Condicionais.md)

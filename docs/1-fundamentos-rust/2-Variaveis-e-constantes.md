@@ -1,7 +1,7 @@
 ---
 status: Em andamento
-criado: 2026/11/01
-modificado: 2026/11/18
+criado: 2026-11-01
+modificado: 2026-12-13
 autor: ChickRicks
 tipo: 
 - aprendizado
@@ -22,7 +22,7 @@ Constante: `const foo1: foo2 = bar;`, sendo foo2 o tipo da constante.
 		C -- Não --> D{"Nome de variável válido?"}
 		C -- Sim --> E["Erro semântico: variáveis devem estar dentro de escopos não globais"]
 		D -- Sim --> F{"Possui mut? (afeta reatribuição futura, não a declaração de variáveis)"}
-		D -- Não --> G["Erro léxico: nome deve estar no formato aceito pelo rust."]
+		D -- Não --> G["Erro sintático: nome deve estar no formato aceito pelo rust."]
 		F -- Sim, mutável --> H{"Possui alguma especificação de tipo?"}
 		F -- Não, imutável --> H
 		H -- Não --> I{"Possui alguma atribuição de valor no escopo criado?"}
@@ -37,7 +37,7 @@ Constante: `const foo1: foo2 = bar;`, sendo foo2 o tipo da constante.
 		A["Código"] --> B["const"]
 		B --> C{"Nome de constante válido?"}
 		C -- Sim --> D{"Possui especificação de tipo?"}
-		C -- Não --> E["Erro léxico: nome deve estar no formato aceito pelo rust."]
+		C -- Não --> E["Erro sintático: nome deve estar no formato aceito pelo rust."]
 		D -- Sim --> F{"Recebe valor no escopo criado?"}
 		D -- Não --> G["Erro semântico: constantes precisam de especificação de tipo (i32, por exemplo)"]
 		F -- Sim --> H["Salva seu valor no escopo atual"]
@@ -49,8 +49,8 @@ Constante: `const foo1: foo2 = bar;`, sendo foo2 o tipo da constante.
 -  Para chamar a variável em um print, usa-se `{}`. (Veja código 1)
 - Naturalmente, `let foo = bar;` criam variáveis que não mudam. (Veja código 1)
 - Para variáveis que podem mudar facilmente, monta-se `let mut foo = bar;` (Veja código 1)
-- Rust aceita inteiros, pontos flutuantes, caracteres, booleana, strings, entre outras estruturas. (veja código 2)
-- Tem como deixar explícito o chamado de tipo de variável usando: `let foo: foo = bar;`.
+- Rust aceita inteiros, pontos flutuantes, caracteres, booleanos, strings, entre outras estruturas. (veja código 2)
+- Tem como deixar explícito a declaração de tipo de variável usando: `let foo: foo = bar;`.
 - Tipos de variável: (veja código 2):
 	- i32 ou i64: Números inteiros (-inf,+inf);
 	- u32 ou u64: Números naturais + 0 (0,+inf);
@@ -62,7 +62,7 @@ Constante: `const foo1: foo2 = bar;`, sendo foo2 o tipo da constante.
 - Print aceita os dados mostrados (veja código 2).
 - Constantes possuem estrutura `const foo: foo2 = bar;`, sendo que foo2 é o tipo de variável (veja código 3).
 - A estrutura é obrigatória incluir o tipo da constante (veja código 3).
-- Ideal usar letras maiúsculas para constantes, facilitam a diferenciação (veja código 3).
+- Ideal usar letras maiúsculas para constantes, facilita a diferenciação (veja código 3).
 - Variáveis podem produzir valores diferentes usando `foo as type`, sem mudar o tipo original da variável (veja código 4).
 
 ## Descoberta de testes
@@ -85,7 +85,7 @@ fn main(){
 }
 ```
 Código 2:
-```rust hl_lines="2-7 9" linenums="1"
+```rust hl_lines="2-9" linenums="1"
 fn main(){
 	let a: i32 = -1; // Número inteiro
 	let b: u32 = 2; // Número natural

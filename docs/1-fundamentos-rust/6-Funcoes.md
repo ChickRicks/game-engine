@@ -32,7 +32,7 @@ Estrutura completa: `fn foo(foo1: bar1) -> bar2{bar3}`. `return` para as funçõ
 		B --> C{"Chamado com as variáveis que pede (caso tenha)?"}
 		C -- Sim --> D["Executa o código da função"]
 		C -- Não --> E["Erro semântico: a função precisa receber os valores necessários (visto em tempo de compilação)"]
-		D --> F{"Possui saída?"}
+		D --> F{"Possui retorno?"}
 		F -- Sim --> G["Retorna o valor de retorno onde foi chamada"]
 		F -- Não --> H["Código"]
 		G --> H
@@ -42,15 +42,15 @@ Estrutura completa: `fn foo(foo1: bar1) -> bar2{bar3}`. `return` para as funçõ
 - Função possui estrutura completa `fn foo(foo1) -> bar1{bar}`, parâmetros e retornos são opcionais (`foo1` e `bar1`)(veja código 1).
 - Chamar uma função é `foo()` (veja código 1).
 - Para funções que recebem mais de um valor, fica `fn foo(foo1: bar1, foo2: bar2){}` (veja código 2).
-- O conteúdo de variáveis da função envolve `foo: tipo de var` (veja código 2).
-- Para funções que retornam valores, usa-se `-> tipo de var` na criação. Todas retornam algo, caso não possua, retorna () (veja código 3).
+- Cada parâmetro de uma função é declarada como `foo: tipo de var` (veja código 2).
+- Para funções que retornam valores, usa-se `-> tipo de var` na criação. Todas as funções retornam algo, caso não possua `->`, retorna `()` (veja código 3).
 - Para o retorno de funções, pode se usar `return` ou, na última linha, fazer a operação sem `;`(veja código 3).
 - Passa ownership para as variáveis complexas caso não seja usado `&` com a variável (veja em [ownership](9-Ownership.md)).
 - Funções em rust aceitam recursão (função chamando ela mesma) (veja código 4).
 
 ## Descoberta de testes
 - `return` implícito compila sem avisos, mas pode reduzir legibilidade.
-- O retorno implícito é exclusivo do fim do bloco, o pedido de `return` exige statement `()`, o que o `if` é, não podendo retornar os seus braços. (veja código 5).
+- O retorno implícito é exclusivo do fim do bloco, já que é considerado um statement (retorna no formato `()`). O return faz o papel de retornar o que não é statement como tal (veja código 5).
 - Em rust, recursão sem caso de parada eventualmente gera stack overflow, e depois aborta, não fica preso permanentemente.
 
 ## Códigos relacionados
@@ -68,7 +68,7 @@ Código 2:
 fn main(){
 	func2(-11, 2, 5); // Chama func2, que printa -11 2 15\n.
 }
-fn func2(valor1: i32,valor2: u32,mut valor3: i32){
+fn func2(valor1: i32, valor2: u32, mut valor3: i32){
 	valor3 += 10;
 	println!("{} {} {}",valor1,valor2,valor3);
 }
@@ -101,7 +101,7 @@ Código 5:
 ```rust hl_lines="2-4" linenums="1"
 fn func1() -> i32{
 	if false {return 0;} //Válido
-	//else if false {1} - Inválido: É um statement, ele não retorna (), mas i32.
+	//else if false {1} - Inválido - É necessário retornar um statement para funções (resultado de if é o valor próprio).
 	2 // Válido
 }
 ```
@@ -109,5 +109,5 @@ fn func1() -> i32{
 ## Links externos relacionados
 - [w3school functions](https://www.w3schools.com/rust/rust_functions.php)
 ## Links
-- 👈 **Anterior:** [Laços de Repetição](5-Lacos-de-repeticao.md)
+- 👈 **Anterior:** [Laços de repetição](5-Lacos-de-repeticao.md)
 - ➡️ **Próximo:** [Escopo](7-Escopo.md)

@@ -1,7 +1,7 @@
 ---
 status: Em andamento
 criado: 2026-11-01
-modificado: 2026-11-05
+modificado: 2026-12-13
 autor: ChickRicks
 tipo: 
 - aprendizado
@@ -9,13 +9,13 @@ tipo:
 # Laços de repetição
 
 ## Resumo
-Possuem 3:
+Possuem 3 estruturas:
 	`loop{}` : loop infinito, parado apenas com break ou parando o código
-	`while(foo){}` : loop acontece enquanto a condição estiver correta
+	`while foo{}` : loop acontece enquanto a condição estiver correta
 	`for foo in foo..foo{}` : loop dentro de um alcance definido
-`break` : para a função loop em questão
+`break` : para o laço em questão
 `continue` : pula para a próxima iteração do loop
-	??? example "Ver UML - loop"
+??? example "Ver UML - loop"
 	```mermaid
 	flowchart TD
 		A["Código"] --> B["loop"]
@@ -26,6 +26,7 @@ Possuem 3:
 		D -- Não --> G["Finaliza código interno"]
 		G --> C
 	```
+
 ??? example "Ver UML - while"
 	```mermaid
 	flowchart TD
@@ -40,6 +41,7 @@ Possuem 3:
 		F -- Não --> G["Finaliza o código interno"]
 		G --> C
 	```
+
 ??? example "Ver UML - for"
 	```mermaid
 	flowchart TD
@@ -61,7 +63,7 @@ Possuem 3:
 - Um `break` faz com que o laço seja interrompido (Veja código 1).
 - Caso não coloque uma condição de parada dentro com um `break`, ele precisa ser parado com ctrl + c.
 - `loop{bar}` pode ser usado como uma "função" de variável, usando o break como um return (veja código 2).
-- `while(foo) {bar}` faz o loop até a condição ser falsa (veja código 3).
+- `while foo {bar}` faz o loop até a condição ser falsa (veja código 3).
 - Caso a condição seja inicialmente falsa, ele não começa (veja código 3).
 - Além da condição ser falsa, também pode ser parada por um break (veja código 4).
 - `continue` faz com que o resto do while seja ignorado, mas continua funcionando (veja código 4).
@@ -72,11 +74,11 @@ Possuem 3:
 - `break` e `continue` funcionam normalmente para o `for` (veja código 6).
 - `for` consome o iterador, arrays de variáveis complexas deixam de existir na memória (mais detalhes em [ownership](9-Ownership.md) e [borrowing](10-Borrowing.md)).
 ## Descoberta de testes
--  Possui prioridade  de execução de cima pra baixo. `breaks` barram o que ia acontecer depois, e `continue` reverifica a condição, sem olhar o resto do corpo (veja código 7).
+-  Possuem prioridade  de execução de cima pra baixo. `breaks` barram o que ia acontecer depois, e `continue` reverifica a condição, sem olhar o resto do corpo (veja código 7).
 - No `for`, `foo1` e `foo2` podem ser variáveis criadas anteriormente (veja código 8).
-- `foo1` e `foo2` do `for` é válido usar caracteres, e ele segue a ordem da tabela ASCII (veja código 9).
-- `for` pede previsibilidade, enquanto `while` se comporta melhor com condições finais incertas (como arrays de tamanho não conhecido).
-- `for` cria a variável que usará de incremento.
+- `foo1` e `foo2` do `for` é válido usar caracteres, e ele segue a ordem da tabela Unicode (veja código 9).
+- `for` pede previsibilidade, enquanto `while` se comporta melhor com condições finais incertas (como estruturas de tamanho variável).
+- `for` cria a variável que será usada como incremento.
 ## Códigos relacionados
 Código 1:
 ```rust hl_lines="3-8" linenums="1"
@@ -89,7 +91,7 @@ fn main(){
 		}
 	}
 	loop{
-	println!("Isso printa infinitamente"); // Tem que parar o programa para parar essa função
+	println!("Vai printar infinitamente"); // Tem que parar o programa para parar esse loop
 	}
 }
 ```
@@ -110,7 +112,7 @@ Código 3:
 fn main(){
 	let mut x = 0;
 	while x < 10{
-	println!("{}",x); // Vai printar de 0 a 9,com \n entre cada um	
+	println!("{}",x); // Vai printar de 0 a 9, com \n entre cada um	
 	x += 1;
 	}
 	while x < 10{
@@ -142,12 +144,12 @@ fn main(){
 	let mut result = 0;
 	for x in 0..10{
 		result += 1;
-		println!("{}",result); // vai printar de 1 a 10, com quebra de linha entre cada um.
+		println!("{}",result); // vai printar de 1 a 10, com quebra de linha entre cada uma.
 	}
 	result = 0;
 	for x in 0..=10{
 		result += 1;
-		println!("{}",result); // vai printar de 1 a 11, com quebra de linha entre cada um.
+		println!("{}",result); // vai printar de 1 a 11, com quebra de linha entre cada uma.
 	}
 }
 ```
@@ -164,7 +166,7 @@ fn main(){
 }
 ```
 Código 7:
-```rust hl_lines="5 10 14 19 23" linenums="1"
+```rust hl_lines="4 5 9 10 13 14 18 19 22 23" linenums="1"
 fn main(){
 	let mut x = 1;
 	loop{
@@ -189,7 +191,7 @@ fn main(){
 		break;
 		println!("{}",x); // Esse nunca vai printar (depois do break).
 	}
-	// Código vai gerar warnings porque não alcança o que foi falado.
+	// Código vai gerar warnings porque o break interrompe as funções não feitas.
 }
 ```
 Código 8:
@@ -221,7 +223,7 @@ fn main(){
 ```
 ## Links externos relacionados
 
-- De [w3school loops](https://www.w3schools.com/rust/rust_loops.php) Até [w3school for loops](https://www.w3schools.com/rust/rust_loops_for.php)
+- De [w3schools loops](https://www.w3schools.com/rust/rust_loops.php) até [w3schools for loops](https://www.w3schools.com/rust/rust_loops_for.php)
 
 ## Links
 - 👈 **Anterior:** [Condicionais](4-Condicionais.md)

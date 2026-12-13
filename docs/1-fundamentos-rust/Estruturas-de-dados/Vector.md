@@ -3,8 +3,8 @@ status: Em andamento
 criado: 2026-11-07
 modificado: 2026-11-07
 autor: ChickRicks
-tipo: 
-- aprendizado
+tipo:
+  - aprendizado
 ---
 # Vector
 
@@ -20,6 +20,7 @@ Guarda múltiplos valores de mesmo tipo, e pode variar seu tamanho. Para montar,
 - Para adicionar em um espaço específico, usa a função `insert(índice,valor)`, empurrando os valores para frente, e para remover um valor em um espaço específico, usa a função `remove(índice)`, puxando os valores após o índice para fechar o buraco e retornando o valor removido (veja código 4);
 ## Descoberta de testes
 - Diferente de arrays, vectors consomem todos os tipos de variável, incluindo as simples (veja código 5).
+- Vectors, apesar de parecerem, não são listas encadeadas: funcionam similarmente a vetores que se expandem, tendo um crescimento amortizado para minimizar o custo de aumento. Não possuem o problema de acesso de listas encadeadas, pois é um resultado aritmético, mas possuem custo maior na inserção no meio deles (veja código 6).
 ## Códigos relacionados
 Código 1:
 ```rust hl_lines="2-3" linenums="1"
@@ -70,6 +71,21 @@ fn main(){
 		println!("{}",texto);
 	}
 	// println!("{:?}",y); - Inválido: possui valores que foram movidos para o for.
+}
+```
+Código 6:
+```rust hl_lines="2-11" linenums="1"
+fn main(){
+	let mut v = Vec::new();
+    println!("{} {}", v.len(), v.capacity()); // 0 0
+    v.push(1);
+    println!("{} {}", v.len(), v.capacity()); // 1 4  - realocou
+    v.push(2); v.push(3); v.push(4);
+    println!("{} {}", v.len(), v.capacity()); // 4 4  - cheio
+    v.push(5);
+    println!("{} {}", v.len(), v.capacity()); // 5 8  - dobrou
+    v.insert(0, 99);                           // desloca tudo à direita
+    println!("{:?}", v);                       // [99, 1, 2, 3, 4, 5]
 }
 ```
 ## Links externos relacionados

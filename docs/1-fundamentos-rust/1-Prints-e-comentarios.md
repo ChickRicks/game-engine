@@ -1,7 +1,7 @@
 ---
 status: Em andamento
-criado: 2026/10/31
-modificado: 2026-11-04
+criado: 2026-10-31
+modificado: 2026-12-13
 autor: ChickRicks
 tipo: 
 - aprendizado
@@ -10,34 +10,34 @@ tipo:
 
 ## Resumo
 
-`println!(foo)` para print com quebra de linha, `print!("foo")` para prints sem a quebra, `//` para comentários de uma linha, `/* comentário */` para comentários de mais de uma linha.
+`println!("foo")` para print com quebra de linha, `print!("foo")` para prints sem a quebra, `//` para comentários de uma linha, `/* comentário */` para comentários de muitas linhas.
 ??? example "Ver UML — Print"
 	```mermaid
 	flowchart TD
 		A["Código"] --> B["Macro print"]
-		B --> C{"Tem Placeholder?"}
-		C -- Sim --> D["Substitui os valores de placeholder pelo valor ligado"]
-		C -- Não --> E["Imprime o Texto"]
-		D --> C
-		E --> F{"Qual macro de print?"}
-		F -- println --> G["Imprime em stdout + uma quebra de linha"]
-		F -- print --> H["Imprime em stdout"]
-		G --> I["Código"]
-		H --> I
+		B --> C{"Qual macro de print?"}
+		C -- println --> D["No fim, insere um caracter de quebra de linha (\n)"]
+		C -- print --> E["Escreve o texto normal"]
+		D --> F{"Possui placeholder?"}
+		E --> F
+		F -- Sim --> G["Substitui o valor no placeholder"]
+		G --> F
+		F -- Não --> I["Printa em stdout o texto"]
+		I --> J["Código"]
+		K["Nota: para colocar {} no texto, precisa ser 2 deles ({{}})"] ~~~ J
 	```
-
 ## Conteúdo
 
 - `println!("Conteúdo");` : print com quebra de linha (veja código 1).
 - `print!("Conteúdo");` : print sem quebra de linha (veja código 1).
 - Mais de um print possível, incluindo intercalado.
-- Não serão ignorados espaços brancos dentro da palavra chave, mas dentro de conteúdo de string funciona (`Cont\neúdo` funciona, e ele considera o texto com uma quebra de linha).
+- Não serão ignorados espaços brancos dentro da palavra-chave, mas dentro de conteúdo de string funciona (`Cont\neúdo` funciona, e ele considera o texto com uma quebra de linha).
 - Ter uma "!" em print! e println! demonstram ser macros.
 - String do rust entende caracteres funcionais (\n para quebra de linha, \0 para byte nulo, etc).
-- Comentários de linha única têm "//" (Veja código 2).
+- Comentários de linha única têm "//" (veja código 2).
 - Comentários de muitas linhas têm `/*` de começo e `*/` no final (veja código 2).
-## Descoberta de teste
-- `print!\n("Conteúdo");` funciona normalmente, isso não quebra a palavra chave (veja código 3).
+## Descoberta de testes
+- `print!\n("Conteúdo");` funciona normalmente, isso não quebra a palavra-chave (veja código 3).
 - Parênteses obrigatórios (`println!("Conteúdo");` funciona, `println!"Conteúdo";` não, nem `println!` (veja código 4).
 ## Códigos relacionados
 Código 1:
