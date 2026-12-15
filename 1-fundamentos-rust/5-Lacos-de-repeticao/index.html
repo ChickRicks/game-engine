@@ -3099,7 +3099,7 @@
 <li>No <code>for</code>, <code>foo1</code> e <code>foo2</code> podem ser variáveis criadas anteriormente (veja código 8).</li>
 <li><code>foo1</code> e <code>foo2</code> do <code>for</code> é válido usar caracteres, e ele segue a ordem da tabela Unicode (veja código 9).</li>
 <li><code>for</code> pede previsibilidade, enquanto <code>while</code> se comporta melhor com condições finais incertas (como estruturas de tamanho variável).</li>
-<li><code>for</code> cria a variável que será usada como incremento.</li>
+<li><code>for</code> cria a variável que será usada como incremento, sem necessidade de declarar uma variável para isso.</li>
 </ul>
 <h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>
 <p>Código 1:
@@ -3292,7 +3292,7 @@ Código 7:
 <a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="hll"><span class="w">        </span><span class="k">break</span><span class="p">;</span>
 </span><a id="__codelineno-6-23" name="__codelineno-6-23"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Esse nunca vai printar (depois do break).</span>
 </span><a id="__codelineno-6-24" name="__codelineno-6-24"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-6-25" name="__codelineno-6-25"></a><span class="w">    </span><span class="c1">// Código vai gerar warnings porque o break interrompe as funções não feitas.</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25"></a><span class="w">    </span><span class="c1">// Código vai gerar warnings porque o break interrompe o código não executado inalcançável.</span>
 <a id="__codelineno-6-26" name="__codelineno-6-26"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 8:

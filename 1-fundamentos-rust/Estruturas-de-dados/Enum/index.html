@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#enum" class="md-skip">
+        <a href="#enums" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -3029,7 +3029,7 @@
   
 
 
-<h1 id="enum">Enum<a class="headerlink" href="#enum" title="Permanent link">&para;</a></h1>
+<h1 id="enums">Enums<a class="headerlink" href="#enums" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
 <p>Para criar um enum, usa-se a estrutura <code>enum NomeEnum {foo1,foo2,...}</code>, sendo <code>fooN</code> o nome da variante. Variantes podem ter valores, incluindo múltiplos valores, e valores nomeados, estruturados como <code>foo(tipo,...)</code> ou <code>foo{nome:tipo,...}</code>.</p>
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
@@ -3040,17 +3040,16 @@
 <li>Para criar uma variável com o valor de enum, usa a estrutura <code>let foo = NomeEnum::fooN;</code> (veja código 1).</li>
 <li>Na criação de um enum, pode-se definir o seu tipo de variante como inteiro ou string (veja código 2).</li>
 <li>Além de definir suas variantes, cada variante também pode conter mais de um valor (veja código 3).</li>
-<li>Para chamar as variáveis que contém variantes definidas, precisa definir o que ele terá (i32 terá um número inteiro, String terá um texto,etc) na estrutura <code>let foo = NomeEnum::fooN(tipo de fooN,tipo de fooN_2,...)</code>, até cobrir os casos (veja em código 2 e 3).</li>
+<li>Para chamar as variáveis que contém variantes definidas, precisa definir o que ele terá (i32 terá um número inteiro, String terá um texto,etc) na estrutura <code>let foo = NomeEnum::fooN(tipo de fooN,tipo de fooN_2,...)</code>, até cobrir os casos (veja códigos 2 e 3).</li>
 <li>Também tem como salvar variantes em enums que contenham nomes na estrutura <code>enum NomeEnum {foo1{foo1_1:bar1_1,foo1_2:bar1_2,...},foo2{foo2_1:bar2_1,foo2_2:bar2_2,...},...}</code>, sendo <code>fooN</code> o nome que a enum aceita, <code>fooN_N</code> o campo nomeado, e <code>barN_N</code> o seu tipo de valor (veja código 4).</li>
 <li>Para chamar seu valor, usa a estrutura <code>let foo = NomeEnum::fooN{fooN_1:bar1_1,fooN_2:bar2,...}</code>, sendo <code>fooN</code> o nome do valor de enum, <code>fooN_N</code> o nome dos campos e <code>barN_N</code> o valor vindo do tipo (veja código 4).</li>
 <li>Enums foram montados para funcionar bem com a condicional <code>match</code>, dado que <code>match</code> não necessita de booleana, diferente de <code>if</code>.</li>
 <li>Como match é exaustivo (busca se todas as opções possíveis estão inclusas), caso esteja acontecendo uma comparação com enum, ele consegue avaliar se todos os casos do enum comparado estão dentro dele (mesmo que estejam agrupados no mesmo braço).</li>
-<li>Para usar valores que um enum possa conter, usa uma variável para cada caso específico na estrutura, dentro de match, <code>NomeEnum::tipo(foo1,foo2,...) =&gt; ...</code>, e, com isso, podendo usar os valores no <code>match</code>.</li>
+<li>Para usar valores que um enum possa conter, usa uma variável para cada caso específico na estrutura, dentro de match, <code>NomeEnum::tipo(foo1,foo2,...) =&gt; ...</code>, e, com isso, podendo usar os valores da variante no <code>match</code> (veja código 5).</li>
 </ul>
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Enums podem receber variantes diferentes que contém valores diferentes (<code>x(String)</code> e <code>y(i32)</code> são válidos no mesmo enum), e cada variante pode receber tipos de dado diferentes (<code>z(i32,u32,String)</code>, por exemplo) (veja códigos 2 e 3).
-''</li>
+<li>Enums podem receber variantes diferentes que contém valores diferentes (<code>x(String)</code> e <code>y(i32)</code> são válidos no mesmo enum), e cada variante pode receber tipos de dado diferentes (<code>z(i32,u32,String)</code>, por exemplo) (veja códigos 2 e 3).</li>
 </ul>
 <h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>
 <p>Código 1:
@@ -3099,7 +3098,7 @@ Código 3:
 <a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="nc">Teste3</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="hll"><span class="w">        </span><span class="n">x</span><span class="p">(</span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="kt">i32</span><span class="p">),</span>
 </span><a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="hll"><span class="w">        </span><span class="n">y</span><span class="p">(</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="p">),</span>
-</span><a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="hll"><span class="w">        </span><span class="n">z</span><span class="p">(</span><span class="nb">String</span><span class="p">,</span><span class="nb">String</span><span class="p">,</span><span class="kt">i32</span><span class="p">)</span>
+</span><a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="hll"><span class="w">        </span><span class="n">z</span><span class="p">(</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span>
 </span><a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teste3</span><span class="p">::</span><span class="n">x</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">90</span><span class="p">);</span>
 </span><a id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="p">}</span>
@@ -3116,9 +3115,9 @@ Código 4:
 <a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="nc">Teste4</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="w">        </span><span class="n">x</span><span class="p">,</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="w">        </span><span class="n">y</span><span class="p">,</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="hll"><span class="w">        </span><span class="n">z</span><span class="p">{</span><span class="n">w</span><span class="p">:</span><span class="nb">String</span><span class="p">,</span><span class="n">v</span><span class="p">:</span><span class="kt">bool</span><span class="p">}</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="hll"><span class="w">        </span><span class="n">z</span><span class="w"> </span><span class="p">{</span><span class="n">w</span><span class="p">:</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">:</span><span class="kt">bool</span><span class="p">}</span>
 </span><a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teste4</span><span class="p">::</span><span class="n">z</span><span class="p">{</span><span class="n">w</span><span class="p">:</span><span class="s">"String"</span><span class="p">.</span><span class="n">to_string</span><span class="p">(),</span><span class="n">v</span><span class="p">:</span><span class="nc">true</span><span class="p">};</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teste4</span><span class="p">::</span><span class="n">z</span><span class="w"> </span><span class="p">{</span><span class="n">w</span><span class="p">:</span><span class="s">"String"</span><span class="p">.</span><span class="n">to_string</span><span class="p">(),</span><span class="w"> </span><span class="n">v</span><span class="p">:</span><span class="nc">true</span><span class="p">};</span>
 </span><a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 5:

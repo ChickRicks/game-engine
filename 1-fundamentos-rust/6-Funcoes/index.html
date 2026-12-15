@@ -3038,7 +3038,7 @@
     B1 -- Sim --&gt; C["Cria as variáveis no escopo da função"]
     B1 -- Não --&gt; D["Executa código interno"]
     C --&gt; D
-    D --&gt; E{"Possui saída?"}
+    D --&gt; E{"Possui retorno?"}
     E -- Sim --&gt; F{"Está retornando o valor/retornando o tipo correto?"}
     E -- Não --&gt; G["Finaliza a função"]
     F -- Sim --&gt; H["Retorna o valor"]
@@ -3063,7 +3063,7 @@
 <li>Função possui estrutura completa <code>fn foo(foo1) -&gt; bar1{bar}</code>, parâmetros e retornos são opcionais (<code>foo1</code> e <code>bar1</code>)(veja código 1).</li>
 <li>Chamar uma função é <code>foo()</code> (veja código 1).</li>
 <li>Para funções que recebem mais de um valor, fica <code>fn foo(foo1: bar1, foo2: bar2){}</code> (veja código 2).</li>
-<li>Cada parâmetro de uma função é declarada como <code>foo: tipo de var</code> (veja código 2).</li>
+<li>Cada parâmetro de uma função é declarado como <code>foo: tipo de var</code> (veja código 2).</li>
 <li>Para funções que retornam valores, usa-se <code>-&gt; tipo de var</code> na criação. Todas as funções retornam algo, caso não possua <code>-&gt;</code>, retorna <code>()</code> (veja código 3).</li>
 <li>Para o retorno de funções, pode se usar <code>return</code> ou, na última linha, fazer a operação sem <code>;</code>(veja código 3).</li>
 <li>Passa ownership para as variáveis complexas caso não seja usado <code>&amp;</code> com a variável (veja em <a href="../9-Ownership/">ownership</a>).</li>
@@ -3072,7 +3072,7 @@
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>return</code> implícito compila sem avisos, mas pode reduzir legibilidade.</li>
-<li>O retorno implícito é exclusivo do fim do bloco, já que é considerado um statement (retorna no formato <code>()</code>). O return faz o papel de retornar o que não é statement como tal (veja código 5).</li>
+<li>O retorno implícito é exclusivo da última expressão do bloco. <code>if</code> usado como statement tem tipo <code>()</code> e não serve como retorno (veja código 5).</li>
 <li>Em rust, recursão sem caso de parada eventualmente gera stack overflow, e depois aborta, não fica preso permanentemente.</li>
 </ul>
 <h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>
@@ -3149,7 +3149,7 @@ Código 5:
 <span class="normal"><a href="#__codelineno-4-4">4</a></span>
 <span class="normal"><a href="#__codelineno-4-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">func1</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="p">{</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="hll"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;}</span><span class="w"> </span><span class="c1">//Válido</span>
-</span><a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="hll"><span class="w">    </span><span class="c1">//else if false {1} - Inválido - É necessário retornar um statement para funções (resultado de if é o valor próprio).</span>
+</span><a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="hll"><span class="w">    </span><span class="c1">//else if false {1} - Inválido - os braços têm tipos incompatíveis (`()` no braço com `return`, `i32` em `{1}`) — não unificam</span>
 </span><a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="hll"><span class="w">    </span><span class="mi">2</span><span class="w"> </span><span class="c1">// Válido</span>
 </span><a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div></p>

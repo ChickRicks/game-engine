@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#struct" class="md-skip">
+        <a href="#structs" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -3029,7 +3029,7 @@
   
 
 
-<h1 id="struct">Struct<a class="headerlink" href="#struct" title="Permanent link">&para;</a></h1>
+<h1 id="structs">Structs<a class="headerlink" href="#structs" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
 <p>Para criar uma struct, usa a estrutura <code>struct NomeStruct {foo1: bar1,foo2: bar2,...}</code>, para criar uma instância com valores da struct usa <code>let foo = NomeStruct {foo1: bar1, foo2: bar2,...}</code>, ou com <code>mut</code> incluso para torná-lo mutável. Existe um tipo de struct que usa estrutura similar a tuple, na estrutura <code>struct NomeStruct(foo1,foo2)</code>.</p>
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
@@ -3039,8 +3039,7 @@
 <li>Para criar uma <code>struct</code>, além da palavra chave, também usa a estrutura <code>struct Foo{foo1: bar1,foo2: bar2,...}</code>, sendo <code>fooN</code> o nome da variável, e <code>barN</code> o <a href="../../2-Variaveis-e-constantes/">tipo da variável</a> (veja código 1).</li>
 <li>Depois de criada, a struct pode ser chamada na estrutura <code>let foo = NomeStruct {foo1: bar1, foo2: bar2,...}</code>, sendo <code>fooN</code> o nome da variável, e <code>barN</code> o valor que vai receber, respeitando a regra da struct original (veja código 1).</li>
 <li>Assim como variáveis, para mudar valores da instância gerada por uma struct, a instância tem que conter <code>mut</code>, estando assim <code>let mut foo = NomeStruct {foo1: bar1, foo2: bar2,...}</code> (veja código 2).</li>
-<li>Para extrair os valores da struct que uma variável possui, usa-se a estrutura <code>variável.fooN</code>, assim retornando o valor que está em <code>fooN</code>(veja código 2).</li>
-<li>Funções podem retornar uma struct, usando a estrutura <code>fn function() -&gt; NomeStruct</code> (veja código 3).</li>
+<li>Para extrair os valores da struct que uma variável possui, usa-se a estrutura <code>variavel.fooN</code>, assim retornando o valor que está em <code>fooN</code>(veja código 2).</li>
 <li>Caso queira criar uma nova instância de uma mesma struct, e os valores foram criados anteriormente, tendo a mesma struct, pode se usar <code>..foo</code>, sendo <code>foo</code> a variável que possua a struct (veja código 4).</li>
 <li>Ao criar uma nova instância usando <code>..foo</code> dentro de uma nova struct, valores que passam o domínio vão passar o domínio para a nova struct. A struct continua acessível, apenas o valor transferido terá problemas. Veja quais transferem o domínio <a href="../../9-Ownership/">em ownership</a>.</li>
 <li>Existe um tipo de struct que usa uma estrutura similar a tuples, chamada tuple structs.</li>
@@ -3050,7 +3049,7 @@
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Os valores de uma struct não podem ser individualmente mutáveis, sendo um erro sintático, apenas a variável que contém a struct pode ser mutável (veja código 6).</li>
-<li>Ao usar a estrutura <code>..foo</code> para copiar a struct, não tem forma de usar <code>.clone()</code> logo após para clonar os campos transferíveis sem usar um derive (<code>#[derive(Clone)]</code>)  (veja código 7).</li>
+<li>Ao usar a estrutura <code>..foo</code> para copiar a struct, não tem forma de usar <code>.clone()</code> logo após para clonar os campos transferíveis sem usar um derive (<code>#[derive(Clone)]</code>) (veja código 7).</li>
 <li>Sem nenhuma interferência de traits, o valor de uma struct não pode conter um valor base (veja código 8).</li>
 </ul>
 <h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>

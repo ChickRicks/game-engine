@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#hashmap" class="md-skip">
+        <a href="#hashmaps" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -3029,25 +3029,25 @@
   
 
 
-<h1 id="hashmap">Hashmap<a class="headerlink" href="#hashmap" title="Permanent link">&para;</a></h1>
+<h1 id="hashmaps">HashMaps<a class="headerlink" href="#hashmaps" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
-<p>Precisa da biblioteca <code>use std::collections::HashMap;</code>. Para criar, usa <code>let mut foo = HashMap::new();</code>.Para inserir algo na hashmap, usa <code>insert()</code> com a estrutura <code>foo.insert(chave,valor)</code>. Para acessar, precisa usar <code>get()</code> na estrutura <code>foo.get(&amp;chave)</code>, retornando o valor. Pode atualizar os valores de uma chave usando o <code>insert()</code>. Pode ser valor de um <code>for</code>.</p>
+<p>Precisa da biblioteca <code>use std::collections::HashMap;</code>. Para criar, usa <code>let mut foo = HashMap::new();</code>.Para inserir algo na HashMap, usa <code>insert()</code> com a estrutura <code>foo.insert(chave,valor)</code>. Para acessar, precisa usar <code>get()</code> na estrutura <code>foo.get(&amp;chave)</code>, retornando o valor. Pode atualizar os valores de uma chave usando o <code>insert()</code>. Pode ser iterado em um <code>for</code>.</p>
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
 <ul>
-<li>HashMap é uma estrutura que guarda um grupo de 2 valores: um sendo a chave do valor, e o outro sendo o valor.</li>
-<li>Para criar um Hashmap, além de usar a biblioteca <code>use std::collections::HashMap;</code>, precisa usar a estrutura <code>let mut foo = HashMap::new()</code>. Mut é usado pois a HashMap vem vazia, e não poderiam ser modificadas (veja código 1).</li>
+<li>HashMap é uma estrutura que guarda um grupo de 2 valores: um sendo uma chave, e o outro sendo o valor.</li>
+<li>Para criar um HashMap, além de usar a biblioteca <code>use std::collections::HashMap;</code>, precisa usar a estrutura <code>let mut foo = HashMap::new()</code>. Mut é usado pois, para adicionar valores à HashMap exige mutabilidade (veja código 1).</li>
 <li>Para inserir valores na HashMap, usa o método <code>insert()</code> na estrutura <code>foo.insert(chave,valor)</code>(veja código 1).</li>
-<li>Para acessar os valores de uma HashMap, usa o comando <code>get(&amp;key)</code>, na estrutura <code>foo.get(&amp;key)</code> (veja código 2).</li>
-<li>Pode atualizar valores de uma hashmap usando o próprio <code>insert()</code>, apenas falar o nome da chave existente (veja código 3).</li>
+<li>Para acessar os valores de uma HashMap, usa o méodo <code>get(&amp;key)</code>, na estrutura <code>foo.get(&amp;key)</code> (veja código 2).</li>
+<li>Pode atualizar valores de uma HashMap usando o próprio <code>insert()</code>, apenas falar o nome da chave existente (veja código 3).</li>
 <li>Para remover valores de uma HashMap, usa o método <code>remove(&amp;key)</code>, na estrutura <code>foo.remove(&amp;key)</code> (veja código 4).</li>
 <li>Um HashMap pode ser referenciado em um for, para iterar cada combinação de valor-chave, com a estrutura <code>for (key,value) in &amp;hashmap{}</code>, sendo que <code>key</code> passaria por cada chave, e <code>value</code> passaria por cada valor relacionado (veja código 5).</li>
 </ul>
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Chaves e valores podem ter tipos variados, incluindo outras estruturas de dados (veja código 6).</li>
-<li>A Hashmap pode conter apenas 1 tipo de valor (i32,u32,etc) tanto nas chaves quanto nos seus valores (veja código 7).</li>
-<li>Se não passar a referência da hashmap no <code>for</code>, ele move seus valores ao for, igual ao <a href="../Vector/">vector</a> (veja código 8).</li>
-<li>Ao usar <code>get()</code>, ele retorna <code>Some(value)</code> se existe, ou <code>None</code> se não existir. <code>Some()</code> é a referência do valor citado.</li>
+<li>A HashMap pode conter apenas 1 tipo de valor (i32,u32,etc) tanto nas chaves quanto nos seus valores (veja código 7).</li>
+<li>Se não passar a referência da HashMap no <code>for</code>, ele move seus valores ao for, igual ao <a href="../Vector/">vector</a> (veja código 8).</li>
+<li>Ao usar <code>get()</code>, ele retorna <code>Some(value)</code> se existe, ou <code>None</code> se não existir. <code>Some()</code> é a referência do valor retornado.</li>
 </ul>
 <h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>
 <p>Código 1:
@@ -3136,7 +3136,7 @@ Código 5:
 <a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="w">    </span><span class="n">x</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s">"Um"</span><span class="p">);</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="w">    </span><span class="n">x</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="s">"Dois"</span><span class="p">);</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="w">    </span><span class="n">x</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="s">"Três"</span><span class="p">);</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="hll"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">chave</span><span class="p">,</span><span class="n">valor</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="hll"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">chave</span><span class="p">,</span><span class="w"> </span><span class="n">valor</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="w"> </span><span class="p">{</span>
 </span><a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="hll"><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} {}"</span><span class="p">,</span><span class="w"> </span><span class="n">chave</span><span class="p">,</span><span class="w"> </span><span class="n">valor</span><span class="p">);</span><span class="w"> </span><span class="c1">// Printa chave valor\n para cada valor de x em ordem qualquer.</span>
 </span><a id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="p">}</span>
@@ -3200,7 +3200,7 @@ Código 8:
 </span><a id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="n">val</span><span class="p">);</span>
 <a id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-7-10" name="__codelineno-7-10"></a><span class="hll"><span class="w">    </span><span class="c1">// println!("{:?}",x); - Inválido, x foi transferido para o for </span>
-</span><a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="w">    </span><span class="p">}</span>
+</span><a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div></p>
 <h2 id="links-externos-relacionados">Links externos relacionados<a class="headerlink" href="#links-externos-relacionados" title="Permanent link">&para;</a></h2>
 <ul>

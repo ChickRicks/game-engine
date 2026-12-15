@@ -3029,13 +3029,13 @@
 
 <h1 id="escopo">Escopo<a class="headerlink" href="#escopo" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
-<p>Variáveis ficam no escopo definido, que é definido pela quantidade de {} que está aninhado (incluindo funções).</p>
+<p>Variáveis ficam no escopo definido, que é definido pela quantidade de {} que estão aninhados (incluindo funções).</p>
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Blocos são separados por {} (veja código 1).</li>
 <li>Variáveis existem apenas no seu bloco. Funções, <code>if</code>,<code>for</code>,<code>while</code> e <code>match</code> criam blocos. <code>match</code> cria um bloco por braço(veja código 1). </li>
 <li><a href="../2-Variaveis-e-constantes/#descoberta-de-testes">Pode-se repetir as mesmas variáveis no mesmo escopo</a> (veja código 5 do link).</li>
-<li>Ao sair do bloco em que está, o valor e descartado e o identificador deixa de ser válido (dado reatribuições futuras) (veja código 2).</li>
+<li>Ao sair do bloco em que está, o valor é descartado e o identificador deixa de ser válido (dado reatribuições futuras) (veja código 2).</li>
 <li>Pode também repetir a declaração de variáveis em escopos diferentes, e ela é tratada como uma nova (veja código 2).</li>
 </ul>
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
@@ -3072,18 +3072,18 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="hll"><span class="w">        </span><span class="c1">// Escopo 3.1 (local ao if acima).</span>
 </span><a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="w">    </span><span class="k">loop</span><span class="p">{</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="w">        </span><span class="c1">// Escopo 3.2 (local ao loop acima).</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="hll"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kc">false</span><span class="p">{</span>
-</span><a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="w">            </span><span class="c1">//Escopo 4 (local ao if acima).</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="hll"><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-</span><a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="hll"><span class="w">        </span><span class="c1">// Escopo 3.2 (local ao loop acima).</span>
+</span><a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kc">false</span><span class="p">{</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="hll"><span class="w">            </span><span class="c1">//Escopo 4 (local ao if acima).</span>
+</span><a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="w">        </span><span class="p">}</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="hll"><span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">{</span>
-</span><a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="hll"><span class="w">        </span><span class="mi">1</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// Escopo 3.3 (local ao braço do match acima).</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="hll"><span class="w">        </span><span class="mi">1</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// Escopo 3.3 (local ao braço do match acima).</span>
 </span><a id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="hll"><span class="w">        </span><span class="mi">2</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="c1">// Escopo 3.4 (local ao braço do match acima).</span>
-</span><a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="w">        </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="c1">// Escopo 3.5 (local ao braço do match acima).</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="w">    </span><span class="p">};</span>
+</span><a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="hll"><span class="w">        </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="c1">// Escopo 3.5 (local ao braço do match acima).</span>
+</span><a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="w">    </span><span class="p">};</span>
 <a id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="w">    </span><span class="c1">// Esse código retorna um warning (valores no match não retornam a algum lugar)</span>
 <a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
