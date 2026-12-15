@@ -6,7 +6,7 @@ autor: ChickRicks
 tipo:
   - aprendizado
 ---
-# Option
+# Options
 
 ## Resumo
 Possui 2 valores: `None` e `Some<T>`, sendo `<T>` um tipo de valor qualquer. Possui funções próprias para poder lidar com os valores internos.
@@ -19,6 +19,7 @@ Possui 2 valores: `None` e `Some<T>`, sendo `<T>` um tipo de valor qualquer. Pos
 	- `is_some` e `is_some_and` retornam algo se o valor que contém `option` for `some`, sendo `is_some_and` uma equação com o valor interno de `some` (veja código 3).
 	- `is_none` e `is_none_or` retornam algo se o valor for `None`, sendo que `is_none_or` pode avaliar a função caso não seja `None`. `is_none_or` está disponível apenas para versões Rust 1.82+ (veja código 4).
 	- `as_mut` para, nas variáveis mutáveis, poder mudar o valor interno da variável (veja código 5).
+	- 
 ## Descoberta de testes
 
 ## Códigos relacionados

@@ -9,7 +9,7 @@ tipo:
 # Ownership
 
 ## Resumo
-Um valor possui apenas um dono, e pode emprestar a outras, sem deixar de ser dono.
+Um valor possui apenas um dono, e pode emprestar a outras variáveis, sem deixar de ser dono.
 ??? example "Ver UML Ownership"
 	```mermaid
 	flowchart TD
@@ -28,7 +28,7 @@ Um valor possui apenas um dono, e pode emprestar a outras, sem deixar de ser don
 ## Conteúdo
 - Rust foi planejado para manter o uso de memória segura, sem uso de garbage collector de memória.
 - Um valor possui um único dono (veja código 1).
-- Quando o dono sai de escopo, ele é removido da memória (veja código 1).
+- Quando o dono sai de escopo, o valor é descartado e o identificador deixa de ser válido (veja código 1).
 - [Existem formas de "emprestar" o valor](10-Borrowing.md#conteudo), mas em geral só existe um dono do valor.
 - Variáveis complexas transferem o domínio, variáveis simples copiam seu valor para frente (veja código 2).
 	- Variáveis simples(copy): i32,bool,char,&str;
@@ -40,7 +40,7 @@ Um valor possui apenas um dono, e pode emprestar a outras, sem deixar de ser don
 
 ## Códigos relacionados
 Código 1:
-```rust hl_lines="3 5-6" linenums="1"
+```rust hl_lines="3-6" linenums="1"
 fn main(){
 	let x = "teste".to_string();
 	let y = x; // y recebe o domínio de x.
@@ -55,7 +55,7 @@ fn main(){
 	let x1 = 10;
 	let y1 = x1; // Aqui simplesmente copia o valor.
 	let x2 = "teste".to_string();
-	let y2 = x2; // Aqui faz a troca de domínio de x2 para y2.
+	let y2 = x2; // Aqui faz a transferência de domínio de x2 para y2.
 }
 ```
 Código 3:
@@ -63,7 +63,7 @@ Código 3:
 fn main(){
 	let x = "String".to_string();
 	let y = x.clone(); // Cria uma cópia de x e faz y ser dono dessa cópia.
-	let z = x; // Simplesmente troca o domínio.
+	let z = x; // Simplesmente transfere o domínio.
 }
 ```
 Código 4:

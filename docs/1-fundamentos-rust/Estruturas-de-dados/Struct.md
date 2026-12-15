@@ -6,7 +6,7 @@ autor: ChickRicks
 tipo:
   - aprendizado
 ---
-# Struct
+# Structs
 
 ## Resumo
 Para criar uma struct, usa a estrutura `struct NomeStruct {foo1: bar1,foo2: bar2,...}`, para criar uma instância com valores da struct usa `let foo = NomeStruct {foo1: bar1, foo2: bar2,...}`, ou com `mut` incluso para torná-lo mutável. Existe um tipo de struct que usa estrutura similar a tuple, na estrutura `struct NomeStruct(foo1,foo2)`.
@@ -17,8 +17,7 @@ Para criar uma struct, usa a estrutura `struct NomeStruct {foo1: bar1,foo2: bar2
 - Para criar uma `struct`, além da palavra chave, também usa a estrutura `struct Foo{foo1: bar1,foo2: bar2,...}`, sendo `fooN` o nome da variável, e `barN` o [tipo da variável](../2-Variaveis-e-constantes.md) (veja código 1).
 - Depois de criada, a struct pode ser chamada na estrutura `let foo = NomeStruct {foo1: bar1, foo2: bar2,...}`, sendo `fooN` o nome da variável, e `barN` o valor que vai receber, respeitando a regra da struct original (veja código 1).
 - Assim como variáveis, para mudar valores da instância gerada por uma struct, a instância tem que conter `mut`, estando assim `let mut foo = NomeStruct {foo1: bar1, foo2: bar2,...}` (veja código 2).
-- Para extrair os valores da struct que uma variável possui, usa-se a estrutura `variável.fooN`, assim retornando o valor que está em `fooN`(veja código 2).
-- Funções podem retornar uma struct, usando a estrutura `fn function() -> NomeStruct` (veja código 3).
+- Para extrair os valores da struct que uma variável possui, usa-se a estrutura `variavel.fooN`, assim retornando o valor que está em `fooN`(veja código 2).
 - Caso queira criar uma nova instância de uma mesma struct, e os valores foram criados anteriormente, tendo a mesma struct, pode se usar `..foo`, sendo `foo` a variável que possua a struct (veja código 4).
 - Ao criar uma nova instância usando `..foo` dentro de uma nova struct, valores que passam o domínio vão passar o domínio para a nova struct. A struct continua acessível, apenas o valor transferido terá problemas. Veja quais transferem o domínio [em ownership](../9-Ownership.md).
 - Existe um tipo de struct que usa uma estrutura similar a tuples, chamada tuple structs.
@@ -27,7 +26,7 @@ Para criar uma struct, usa a estrutura `struct NomeStruct {foo1: bar1,foo2: bar2
 
 ## Descoberta de testes
 - Os valores de uma struct não podem ser individualmente mutáveis, sendo um erro sintático, apenas a variável que contém a struct pode ser mutável (veja código 6).
-- Ao usar a estrutura `..foo` para copiar a struct, não tem forma de usar `.clone()` logo após para clonar os campos transferíveis sem usar um derive (`#[derive(Clone)]`)  (veja código 7).
+- Ao usar a estrutura `..foo` para copiar a struct, não tem forma de usar `.clone()` logo após para clonar os campos transferíveis sem usar um derive (`#[derive(Clone)]`) (veja código 7).
 - Sem nenhuma interferência de traits, o valor de uma struct não pode conter um valor base (veja código 8).
 
 ## Códigos relacionados

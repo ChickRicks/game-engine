@@ -12,7 +12,7 @@ tipo:
 Ao usar domínio, traduza para ownership. Ao usar emprestar, traduza para borrowing.
 
 ## Resumo
-Pode-se passar a referência de valor de um dono para outra variável sem passar transferência usando `&`, que também precisa de um `mut` próprio para ser mutável, na estrutura `let mut foo = &mut bar`, sendo `bar` mutável.
+Pode-se passar a referência de valor de um dono para outra variável sem transferir o domínio usando `&`, que também precisa de um `mut` para ser mutável, na estrutura `let mut foo = &mut bar`, sendo `bar` mutável.
 ??? example "Ver UML - Criação de empréstimo"
 	```mermaid
 	flowchart TD
@@ -33,9 +33,9 @@ Pode-se passar a referência de valor de um dono para outra variável sem passar
 
 ## Conteúdo
 - Referenciar é olhar o valor sem transferir o domínio.
-- Reduz a quantidade de `.clones()`, tornando o código mais rápido.
-- Caso queira passar o conteúdo para outra variável sem passar o domínio, pode-se usar o símbolo `&` para isso (veja código 1).
-- Para referências serem mutáveis, elas também tem que ter o `mut` próprio, na estrutura `let foo = &mut bar`, sendo `bar` mutável (veja código 2).
+- Reduz a quantidade de `.clone()`, tornando o código mais rápido.
+- Caso queira passar o acesso para outra variável sem passar o domínio, pode-se usar o símbolo `&` para isso (veja código 1).
+- Para referências serem mutáveis, elas também têm que ter o `mut` próprio, na estrutura `let foo = &mut bar`, sendo `bar` mutável (veja código 2).
 - O valor dono precisa ser mutável para que o valor copiado seja (veja código 2).
 - Podem existir, exclusivamente, ou uma referência mutável, ou múltiplas referências imutáveis(veja código 3).
 
@@ -52,7 +52,7 @@ fn main(){
 }
 ```
 Código 2:
-```rust hl_lines="2-5" linenums="1"
+```rust hl_lines="2-5 8-9" linenums="1"
 fn main(){
 	let mut x = "Str".to_string();
 	let y = &mut x;
@@ -64,7 +64,7 @@ fn main(){
 }
 ```
 Código 3:
-```rust hl_lines="6-7 13-14" linenums="1"
+```rust hl_lines="6-7 9 13-14" linenums="1"
 fn main(){
 	let mut x = "Str".to_string();
 	let y = &mut x;
@@ -77,7 +77,7 @@ fn main(){
 	let v = &x;
 	let u = &x;
 	let t = &x;
-	//let s = &mut x; - Inválido, existem referências não mutáveis de x ainda acontecendo.
+	//let s = &mut x; - Inválido, existem referências não mutáveis de x ainda ativas.
 	println!("{} {} {}",v,u,t); // Printa Str Str Str\n.
 }
 ```
@@ -110,4 +110,4 @@ fn main(){
 
 ## Links
 - 👈 **Anterior:** [Ownership](9-Ownership.md)
-- ➡️ **Próximo:** [Array](Estruturas-de-dados/Array.md)
+- ➡️ **Próximo:** [Tipos de estruturas de dados](11-Tipos-de-estrutura-de-dados.md)

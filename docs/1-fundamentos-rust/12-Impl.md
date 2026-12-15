@@ -24,5 +24,5 @@ tipo:
 ## Links externos relacionados
 
 ## Links
-- 👈 **Anterior:** [XXX](XXX)
-- ➡️ **Próximo:** [XXX](XXX)
+- 👈 **Anterior:** [Options](Estruturas-de-dados/Option.md)
+- ➡️ **Próximo:** [Traits](13-Traits.md)

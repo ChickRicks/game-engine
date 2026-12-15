@@ -3,6 +3,6 @@
   "showUnsupportedFiles": true,
   "alwaysUpdateLinks": true,
   "newLinkFormat": "relative",
-  "livePreview": false,
+  "livePreview": true,
   "defaultViewMode": "source"
 }

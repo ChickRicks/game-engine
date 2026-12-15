@@ -1,7 +1,7 @@
 ---
 status: Em andamento
 criado: 2026-11-02
-modificado: 2026-11-06
+modificado: 2026-12-13
 autor: ChickRicks
 tipo: 
 - aprendizado
@@ -9,7 +9,7 @@ tipo:
 # Strings
 
 ## Resumo
-Para criar string de literais: `foo.to_string()` ou `String::from("foo")` para copiar uma string; `push` e `push_str` para adicionar pedaços de texto definidos, `format!` para concatenar strings, `.len()` para o tamanho de string em bytes, e `chars().count()` em caracteres
+Para criar string de literais: `foo.to_string()` ou `String::from("foo")` para copiar uma string; `push` e `push_str` para adicionar pedaços de texto fixos, `format!` para concatenar strings, `.len()` para o tamanho de string em bytes, e `chars().count()` em caracteres
 
 ## Conteúdo
 - [Formatos de String](2-Variaveis-e-constantes.md#conteudo)(veja código 2 em Variáveis e Constantes):
@@ -23,7 +23,7 @@ Para criar string de literais: `foo.to_string()` ou `String::from("foo")` para c
 -  Para `push` e `push_str` funcionarem, a variável que está sendo afetada precisa ser mutável (veja código 2).
 - Duas formas de concatenar strings (veja código 3):
 	-  Macro `format!` com os textos a serem concatenados (`foo = format!("foo {} {}",bar1,bar2)`), sem consumir as variáveis, apenas as emprestando;
-	-  Usando o operador `+` , porém menos recomendado (`foo = bar1 + bar2 + bar3` + ...), já que usar `+` acaba consumindo a string à esquerda. `bar2`, `bar3` e os que vem depois tem que ser strings fixas `&str`;
+	-  Usando o operador `+` , porém menos recomendado (`foo = bar1 + bar2 + bar3` + ...), já que usar `+` acaba consumindo a string à esquerda. `bar2`, `bar3` e os que vêm depois tem que ser strings fixas `&str`;
 - `.len()` em uma string para retornar seu valor em bytes (`foo.len()`) e `.chars().count()` para contagem de caracteres (`foo.chars().count()`) (veja código 4).
 - Ao usar strings em uma função, ela perde o domínio, a não ser que use `.clone()` para passar uma cópia dela (veja código 5).
 
@@ -35,8 +35,8 @@ Código 1:
 ```rust hl_lines="2 4-5" linenums="1"
 fn main(){
 	let x: String = "Caso 1".to_string();
-	let y_S: &str = "Caso 2";
-	let y_S2: String = y_s.to_string();
+	let y_s: &str = "Caso 2";
+	let y_s2: String = y_s.to_string();
 	let z: String = String::from("Caso 3");
 }
 ```
@@ -74,7 +74,7 @@ Código 5:
 ```rust hl_lines="3 5" linenums="1"
 fn main(){
 	let x = "Teste".to_string();
-	teste(x.clone()); // .clone() vai ter mais detalhes quando chegar ownership.
+	teste(x.clone()); // .clone() vai ter mais detalhes em ownership.
 	println!("{}",x);
 	teste(x); // Depois daqui x não pode ser chamado sem re-declarar.
 }

@@ -18,7 +18,7 @@ Estrutura completa: `fn foo(foo1: bar1) -> bar2{bar3}`. `return` para as funçõ
 		B1 -- Sim --> C["Cria as variáveis no escopo da função"]
 		B1 -- Não --> D["Executa código interno"]
 		C --> D
-		D --> E{"Possui saída?"}
+		D --> E{"Possui retorno?"}
 		E -- Sim --> F{"Está retornando o valor/retornando o tipo correto?"}
 		E -- Não --> G["Finaliza a função"]
 		F -- Sim --> H["Retorna o valor"]
@@ -42,7 +42,7 @@ Estrutura completa: `fn foo(foo1: bar1) -> bar2{bar3}`. `return` para as funçõ
 - Função possui estrutura completa `fn foo(foo1) -> bar1{bar}`, parâmetros e retornos são opcionais (`foo1` e `bar1`)(veja código 1).
 - Chamar uma função é `foo()` (veja código 1).
 - Para funções que recebem mais de um valor, fica `fn foo(foo1: bar1, foo2: bar2){}` (veja código 2).
-- Cada parâmetro de uma função é declarada como `foo: tipo de var` (veja código 2).
+- Cada parâmetro de uma função é declarado como `foo: tipo de var` (veja código 2).
 - Para funções que retornam valores, usa-se `-> tipo de var` na criação. Todas as funções retornam algo, caso não possua `->`, retorna `()` (veja código 3).
 - Para o retorno de funções, pode se usar `return` ou, na última linha, fazer a operação sem `;`(veja código 3).
 - Passa ownership para as variáveis complexas caso não seja usado `&` com a variável (veja em [ownership](9-Ownership.md)).
@@ -50,7 +50,7 @@ Estrutura completa: `fn foo(foo1: bar1) -> bar2{bar3}`. `return` para as funçõ
 
 ## Descoberta de testes
 - `return` implícito compila sem avisos, mas pode reduzir legibilidade.
-- O retorno implícito é exclusivo do fim do bloco, já que é considerado um statement (retorna no formato `()`). O return faz o papel de retornar o que não é statement como tal (veja código 5).
+- O retorno implícito é exclusivo da última expressão do bloco. `if` usado como statement tem tipo `()` e não serve como retorno (veja código 5).
 - Em rust, recursão sem caso de parada eventualmente gera stack overflow, e depois aborta, não fica preso permanentemente.
 
 ## Códigos relacionados
@@ -101,7 +101,7 @@ Código 5:
 ```rust hl_lines="2-4" linenums="1"
 fn func1() -> i32{
 	if false {return 0;} //Válido
-	//else if false {1} - Inválido - É necessário retornar um statement para funções (resultado de if é o valor próprio).
+	//else if false {1} - Inválido - os braços têm tipos incompatíveis (`()` no braço com `return`, `i32` em `{1}`) — não unificam
 	2 // Válido
 }
 ```

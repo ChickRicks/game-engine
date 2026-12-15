@@ -78,7 +78,7 @@ Possuem 3 estruturas:
 - No `for`, `foo1` e `foo2` podem ser variáveis criadas anteriormente (veja código 8).
 - `foo1` e `foo2` do `for` é válido usar caracteres, e ele segue a ordem da tabela Unicode (veja código 9).
 - `for` pede previsibilidade, enquanto `while` se comporta melhor com condições finais incertas (como estruturas de tamanho variável).
-- `for` cria a variável que será usada como incremento.
+- `for` cria a variável que será usada como incremento, sem necessidade de declarar uma variável para isso.
 ## Códigos relacionados
 Código 1:
 ```rust hl_lines="3-8" linenums="1"
@@ -191,7 +191,7 @@ fn main(){
 		break;
 		println!("{}",x); // Esse nunca vai printar (depois do break).
 	}
-	// Código vai gerar warnings porque o break interrompe as funções não feitas.
+	// Código vai gerar warnings porque o break interrompe o código não executado inalcançável.
 }
 ```
 Código 8:

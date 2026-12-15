@@ -1,30 +1,30 @@
 ---
 status: Em andamento
 criado: 2026-11-08
-modificado: 2026-11-08
+modificado: 2026-12-14
 autor: ChickRicks
-tipo: 
-- aprendizado
+tipo:
+  - aprendizado
 ---
-# Hashmap
+# HashMaps
 
 ## Resumo
-Precisa da biblioteca `use std::collections::HashMap;`. Para criar, usa `let mut foo = HashMap::new();`.Para inserir algo na hashmap, usa `insert()` com a estrutura `foo.insert(chave,valor)`. Para acessar, precisa usar `get()` na estrutura `foo.get(&chave)`, retornando o valor. Pode atualizar os valores de uma chave usando o `insert()`. Pode ser valor de um `for`.
+Precisa da biblioteca `use std::collections::HashMap;`. Para criar, usa `let mut foo = HashMap::new();`.Para inserir algo na HashMap, usa `insert()` com a estrutura `foo.insert(chave,valor)`. Para acessar, precisa usar `get()` na estrutura `foo.get(&chave)`, retornando o valor. Pode atualizar os valores de uma chave usando o `insert()`. Pode ser iterado em um `for`.
 
 ## Conteúdo
-- HashMap é uma estrutura que guarda um grupo de 2 valores: um sendo a chave do valor, e o outro sendo o valor.
-- Para criar um Hashmap, além de usar a biblioteca `use std::collections::HashMap;`, precisa usar a estrutura `let mut foo = HashMap::new()`. Mut é usado pois a HashMap vem vazia, e não poderiam ser modificadas (veja código 1).
+- HashMap é uma estrutura que guarda um grupo de 2 valores: um sendo uma chave, e o outro sendo o valor.
+- Para criar um HashMap, além de usar a biblioteca `use std::collections::HashMap;`, precisa usar a estrutura `let mut foo = HashMap::new()`. Mut é usado pois, para adicionar valores à HashMap exige mutabilidade (veja código 1).
 - Para inserir valores na HashMap, usa o método `insert()` na estrutura `foo.insert(chave,valor)`(veja código 1).
-- Para acessar os valores de uma HashMap, usa o comando `get(&key)`, na estrutura `foo.get(&key)` (veja código 2).
-- Pode atualizar valores de uma hashmap usando o próprio `insert()`, apenas falar o nome da chave existente (veja código 3).
+- Para acessar os valores de uma HashMap, usa o méodo `get(&key)`, na estrutura `foo.get(&key)` (veja código 2).
+- Pode atualizar valores de uma HashMap usando o próprio `insert()`, apenas falar o nome da chave existente (veja código 3).
 - Para remover valores de uma HashMap, usa o método `remove(&key)`, na estrutura `foo.remove(&key)` (veja código 4).
 - Um HashMap pode ser referenciado em um for, para iterar cada combinação de valor-chave, com a estrutura `for (key,value) in &hashmap{}`, sendo que `key` passaria por cada chave, e `value` passaria por cada valor relacionado (veja código 5).
 
 ## Descoberta de testes
 - Chaves e valores podem ter tipos variados, incluindo outras estruturas de dados (veja código 6).
-- A Hashmap pode conter apenas 1 tipo de valor (i32,u32,etc) tanto nas chaves quanto nos seus valores (veja código 7).
-- Se não passar a referência da hashmap no `for`, ele move seus valores ao for, igual ao [vector](Vector.md) (veja código 8).
-- Ao usar `get()`, ele retorna `Some(value)` se existe, ou `None` se não existir. `Some()` é a referência do valor citado.
+- A HashMap pode conter apenas 1 tipo de valor (i32,u32,etc) tanto nas chaves quanto nos seus valores (veja código 7).
+- Se não passar a referência da HashMap no `for`, ele move seus valores ao for, igual ao [vector](Vector.md) (veja código 8).
+- Ao usar `get()`, ele retorna `Some(value)` se existe, ou `None` se não existir. `Some()` é a referência do valor retornado.
 ## Códigos relacionados
 Código 1:
 ```rust hl_lines="1 3-6" linenums="1"
@@ -79,7 +79,7 @@ fn main(){
 	x.insert(1,"Um");
 	x.insert(2,"Dois");
 	x.insert(3,"Três");
-	for (chave,valor) in &x {
+	for (chave, valor) in &x {
 		println!("{} {}", chave, valor); // Printa chave valor\n para cada valor de x em ordem qualquer.
 	}
 }
@@ -120,7 +120,7 @@ fn main(){
 		println!("{:?}",val);
 	}
 	// println!("{:?}",x); - Inválido, x foi transferido para o for 
-	}
+}
 ```
 ## Links externos relacionados
 - [W3Schools HashMaps](https://www.w3schools.com/rust/rust_hashmap.php)
