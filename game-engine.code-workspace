@@ -13,9 +13,8 @@
 		"**/site":true,
 		"**/.venv":true,
 		"**/.obsidian": true,
-		"**/.github":true,
 		"**/target":true,
 		"**/Templates":true
 		}
 	}
-}
+}\

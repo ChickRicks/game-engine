@@ -1,4 +1,5 @@
-name: docs
+# docs.yml
+name: docs-check
 on:
   push:
     branches: [main]
@@ -7,10 +8,12 @@ on:
       - 'mkdocs.yml'
       - 'requirements.txt'
       - '.github/workflows/docs.yml'
+
 permissions:
-  contents: write
+  contents: read          # ← nem precisa de write: não empurra mais nada
+
 jobs:
-  deploy:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,4 +21,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: mkdocs gh-deploy --force
+      - run: mkdocs build --strict    # valida, NÃO faz deploy
