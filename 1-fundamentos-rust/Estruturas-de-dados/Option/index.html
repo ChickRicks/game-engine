@@ -1444,6 +1444,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#links-externos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links externos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#links" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1495,7 +1506,7 @@
     
   
   
-    <span class="md-status md-status--pendente"></span>
+    <span class="md-status md-status--Em andamento"></span>
   
 
   
@@ -1526,6 +1537,13 @@
     
   </span>
   
+  
+    
+  
+  
+    <span class="md-status md-status--Pendente"></span>
+  
+
   
 
       </a>
@@ -2977,6 +2995,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#links-externos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links externos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#links" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3009,30 +3038,36 @@
 
 <h1 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
-<p>Possui 2 valores: <code>None</code> e <code>Some&lt;T&gt;</code>, sendo <code>&lt;T&gt;</code> um tipo de valor qualquer. Possui funções próprias para poder lidar com os valores internos.</p>
+<p>Possui 2 valores: <code>None</code> e <code>Some(T)</code>, sendo <code>&lt;T&gt;</code> um tipo de valor qualquer. Possui métodos próprios para poder lidar com os valores internos.</p>
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Um tipo específico de enum, no qual possui 2 valores: <code>None</code>, e <code>Some(T)</code>, sendo <code>&lt;T&gt;</code> nesse caso um tipo de valor qualquer (veja código 1).</li>
-<li>É tão comum que não há necessidade de chamar a estrutura inteira de enum quando chamar seu valor, apenas <code>Some(valor)</code> ou <code>None</code> funciona, mas há necessidade de declarar qual tipo em caso de <code>None</code>. (veja código 1).</li>
-<li>Apesar do nome sugerir que é algum valor ou não, <code>some(T)</code> não interage diretamente com o valor explícito (mesmo que sejam do mesmo tipo) (veja código 2).</li>
-<li>Algumas funções úteis de <code>option</code> montadas: <ul>
-<li><code>is_some</code> e <code>is_some_and</code> retornam algo se o valor que contém <code>option</code> for <code>some</code>, sendo <code>is_some_and</code> uma equação com o valor interno de <code>some</code> (veja código 3).</li>
-<li><code>is_none</code> e <code>is_none_or</code> retornam algo se o valor for <code>None</code>, sendo que <code>is_none_or</code> pode avaliar a função caso não seja <code>None</code>. <code>is_none_or</code> está disponível apenas para versões Rust 1.82+ (veja código 4).</li>
+<li>Um tipo específico de enum, que possui 2 valores: <code>None</code>, e <code>Some(T)</code>, sendo <code>&lt;T&gt;</code> nesse caso um tipo de valor qualquer (veja código 1).</li>
+<li>É tão comum que não há necessidade de chamar a estrutura inteira de enum ao criar uma instância, apenas <code>Some(valor)</code> ou <code>None</code> funciona, mas há necessidade de declarar qual tipo em caso de <code>None</code>. (veja código 1).</li>
+<li>Apesar do nome sugerir que é algum valor ou não, <code>Some(T)</code> não interage diretamente com o valor explícito (mesmo que sejam do mesmo tipo) (veja código 2).</li>
+<li>Alguns métodos úteis de <code>Option</code> existentes: <ul>
+<li><code>is_some</code> e <code>is_some_and</code> retornam <code>true</code> se o valor que contém <code>Option</code> for <code>Some</code>, e <code>false</code> caso não seja.  <code>is_some_and</code> avalia o valor de <code>Some</code> com o segundo valor/closure antes de retornar o booleano (veja código 3).</li>
+<li><code>is_none</code> e <code>is_none_or</code> retornam <code>true</code> se o valor for <code>None</code>, e <code>false</code> caso não seja no caso de <code>is_none</code>, <code>is_none_or</code> avalia o que tiver dentro caso não seja <code>None</code> antes de retornar o resultado. <code>is_none_or</code> está disponível apenas para versões Rust 1.82+ (veja código 4).</li>
 <li><code>as_mut</code> para, nas variáveis mutáveis, poder mudar o valor interno da variável (veja código 5).</li>
-<li></li>
+<li><code>unwrap</code> e <code>unwrap_or</code> para poder tirar o valor interno do <code>Option</code> que contém <code>Some</code>. <code>unwrap</code> gera panic caso o valor interno seja <code>None</code>, enquanto <code>unwrap_or</code> faz unwrap ou retorna algum valor (em caso de <code>None</code>) (veja código 6).</li>
+<li><code>map</code> para poder mapear os valores de um <code>Option</code> de um para outro <code>Option</code>, realizando uma função e depois retorna o valor como um <code>Option</code>. Retorna <code>None</code> caso fosse inicialmente, ou o resultado da função dentro de um <code>Some</code> (veja código 7).</li>
 </ul>
 </li>
 </ul>
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Diferente de structs, que não conseguem receber <code>&amp;str</code> de forma direta, as <code>&amp;str</code> funcionam de forma direta dentro de <code>Some</code> (veja código 1).</li>
+</ul>
 <h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>
 <p>Código 1:
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
 <span class="normal"><a href="#__codelineno-0-2">2</a></span>
 <span class="normal"><a href="#__codelineno-0-3">3</a></span>
-<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span>
 </span><a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="s">"Teste"</span><span class="p">.</span><span class="n">to_string</span><span class="p">());</span>
-</span><a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="p">}</span>
+</span><a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="s">"Teste 2"</span><span class="p">);</span>
+</span><a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 2:
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
@@ -3042,7 +3077,7 @@ Código 2:
 <span class="normal"><a href="#__codelineno-1-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="hll"><span class="w">        </span><span class="c1">// println!("{}",x+y); - Erro: y e x são de tipos diferentes (i32 + some&lt;i32&gt;).</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="hll"><span class="w">        </span><span class="c1">// println!("{}",x+y); - Erro: y e x são de tipos diferentes (i32 + Option&lt;i32&gt;).</span>
 </span><a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 3:
@@ -3063,7 +3098,7 @@ Código 3:
 </span><a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="p">.</span><span class="n">is_some_and</span><span class="p">(</span><span class="o">|</span><span class="n">y</span><span class="o">|</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w"> </span><span class="c1">// Retorna false: y é Some, porém o valor interno não é menor que 10.</span>
 </span><a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="p">.</span><span class="n">is_some_and</span><span class="p">(</span><span class="o">|</span><span class="n">y</span><span class="o">|</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span><span class="w"> </span><span class="c1">// Retorna true: y é Some, e o valor interno é maior que 5.</span>
 </span><a id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="p">.</span><span class="n">is_some_and</span><span class="p">(</span><span class="o">|</span><span class="n">x</span><span class="o">|</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w"> </span><span class="c1">// Retorna false: x é None.</span>
-</span><a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="w">    </span><span class="c1">// As funções dão curto circuito assim como "&amp;&amp;", caso do primeiro ser falso, não há necessidade de ver se o segundo é verdadeiro.</span>
+</span><a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="w">    </span><span class="c1">// As funções dão curto-circuito assim como "&amp;&amp;", caso o primeiro seja falso, não há necessidade de ver se o segundo é verdadeiro.</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 4:
@@ -3084,7 +3119,7 @@ Código 4:
 </span><a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="hll"><span class="w">    </span><span class="n">x</span><span class="p">.</span><span class="n">is_none_or</span><span class="p">(</span><span class="o">|</span><span class="n">x</span><span class="o">|</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w"> </span><span class="c1">// Retorna true: x é None</span>
 </span><a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="p">.</span><span class="n">is_none_or</span><span class="p">(</span><span class="o">|</span><span class="n">y</span><span class="o">|</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w"> </span><span class="c1">// Retorna false: y não é None e seu valor interno não é menor que 10.</span>
 </span><a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="hll"><span class="w">    </span><span class="n">y</span><span class="p">.</span><span class="n">is_none_or</span><span class="p">(</span><span class="o">|</span><span class="n">y</span><span class="o">|</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span><span class="w"> </span><span class="c1">// Retorna true: y não é None, porém seu valor interno é maior que 5.</span>
-</span><a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="w">    </span><span class="c1">// As funções dão curto circuito assim como "||", caso o primeiro seja verdadeiro, não há necessidade de analisar o próximo.</span>
+</span><a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="w">    </span><span class="c1">// As funções dão curto-circuito assim como "||", caso o primeiro seja verdadeiro, não há necessidade de analisar o próximo.</span>
 <a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 5:
@@ -3094,14 +3129,42 @@ Código 5:
 <span class="normal"><a href="#__codelineno-4-4">4</a></span>
 <span class="normal"><a href="#__codelineno-4-5">5</a></span>
 <span class="normal"><a href="#__codelineno-4-6">6</a></span>
-<span class="normal"><a href="#__codelineno-4-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="normal"><a href="#__codelineno-4-7">7</a></span>
+<span class="normal"><a href="#__codelineno-4-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="hll"><span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">as_mut</span><span class="p">(){</span>
 </span><a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="hll"><span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
 </span><a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="hll"><span class="w">    </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{},</span>
-</span><a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="p">}</span>
+</span><a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="hll"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">// Nessa função em específico, x recebe 30.</span>
+</span><a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="hll"><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// Some(30)</span>
+</span><a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+Código 6:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span>
+<span class="normal"><a href="#__codelineno-5-5">5</a></span>
+<span class="normal"><a href="#__codelineno-5-6">6</a></span>
+<span class="normal"><a href="#__codelineno-5-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mf">6.1</span><span class="p">);</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">unwrap</span><span class="p">();</span><span class="w"> </span><span class="c1">// z = 6.1</span>
+</span><a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="hll"><span class="w">    </span><span class="c1">// let w = y.unwrap(); - Inválido: gera panic (y contém None).</span>
+</span><a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">.</span><span class="n">unwrap_or</span><span class="p">(</span><span class="mf">10.9</span><span class="p">);</span><span class="w"> </span><span class="c1">// v = 10.9</span>
+</span><a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+Código 7:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">8</span><span class="p">);</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">x</span><span class="o">|</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">9</span><span class="p">);</span>
+</span><a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div></p>
+<h2 id="links-externos">Links externos<a class="headerlink" href="#links-externos" title="Permanent link">&para;</a></h2>
+<p><a href="https://doc.rust-lang.org/stable/book/ch06-01-defining-an-enum.html#the-option-enum">Rustbook Option</a></p>
 <h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">&para;</a></h2>
 <ul>
 <li>👈 <strong>Anterior:</strong> <a href="../Enum/">Enums</a></li>
