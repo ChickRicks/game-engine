@@ -6,8 +6,7 @@ autor: ChickRicks
 tipo:
   - aprendizado
 ---
-# 13-Traits
-
+# Traits
 ## Resumo
 <!-- Descreva brevemente o objetivo deste tópico -->
 
@@ -22,4 +21,4 @@ tipo:
 
 ## Links
 - 👈 **Anterior:** [Impls](12-Impl.md)
-- ➡️ **Próximo:** [Lifetimes](14-Lifetimes.md)
+- ➡️ **Próximo:** [Lifetimes](15-Lifetimes.md)
