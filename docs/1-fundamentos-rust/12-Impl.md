@@ -144,7 +144,6 @@ fn main(){
 ```
 ## Links externos relacionados
 - [Rustbook methods](https://doc.rust-lang.org/stable/book/ch05-03-method-syntax.html)
-
 ## Links
 - 👈 **Anterior:** [Options](Estruturas-de-dados/Option.md)
 - ➡️ **Próximo:** [Traits](13-Traits.md)
