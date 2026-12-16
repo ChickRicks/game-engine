@@ -103,10 +103,11 @@ nav:
         - Structs: 1-fundamentos-rust/Estruturas-de-dados/Struct.md
         - Enums: 1-fundamentos-rust/Estruturas-de-dados/Enum.md
         - Option: 1-fundamentos-rust/Estruturas-de-dados/Option.md
-      - Impl: 1-fundamentos-rust/12-Impl.md
-      - Traits: 1-fundamentos-rust/13-Traits.md
-      - Lifetimes: 1-fundamentos-rust/14-Lifetimes.md
-      - Smart Pointers: 1-fundamentos-rust/15-Smart-pointers.md
+      - Impls: 1-fundamentos-rust/12-Impl.md
+      - Generics: 1-fundamentos-rust/13-Generic.md
+      - Traits: 1-fundamentos-rust/14-Traits.md
+      - Lifetimes: 1-fundamentos-rust/15-Lifetimes.md
+      - Smart Pointers: 1-fundamentos-rust/16-Smart-pointers.md
       - Consolidação de conhecimento:
         - Ideia: 1-fundamentos-rust/Consolidacao-de-aprendizado/1-Desafio.md
         - Funcionamento: 1-fundamentos-rust/Consolidacao-de-aprendizado/2-Funcionamento.md
