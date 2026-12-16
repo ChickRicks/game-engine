@@ -1,53 +1,25 @@
-
 ---
-status: pendente
-criado: 2026/10/31
-atualizado: 2026/10/31
+status: Pendente
+criado: 2026-10-31
+modificado: 2026-12-15
 autor: ChickRicks
+tipo:
+  - aprendizado
 ---
-
-# Traits
-
+# 13-Traits
 
 ## Resumo
 <!-- Descreva brevemente o objetivo deste tópico -->
 
 ## Conteúdo
-<!-- Preencha conforme avança o estudo -->
-
-## Links relacionados
 - 
 
-## Status
-> [!NOTE] Progresso
-> - [x] Estrutura criada
-> - [ ] Conteúdo preenchido
-> - [ ] Revisado
+## Descoberta de testes
 
----
+## Códigos relacionados
 
----
-status: pendente
-criado: {{date}}
-atualizado: {{date}}
-autor: ChickRicks
----
+## Links externos relacionados
 
-# {{title}}
-
-## Resumo
-<!-- Descreva brevemente o objetivo deste tópico -->
-
-## Conteúdo
-<!-- Preencha conforme avança o estudo -->
-
-## Links relacionados
-- 
-
-## Status
-> [!NOTE] Progresso
-> - [x] Estrutura criada
-> - [ ] Conteúdo preenchido
-> - [ ] Revisado
-
----
+## Links
+- 👈 **Anterior:** [Impls](12-Impl.md)
+- ➡️ **Próximo:** [Lifetimes](14-Lifetimes.md)

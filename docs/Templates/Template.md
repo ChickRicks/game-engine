@@ -1,5 +1,5 @@
 ---
-status: pendente
+status: Pendente
 criado: "{{date}}"
 modificado: "{{date}}"
 autor: ChickRicks
