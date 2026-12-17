@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#13-generic" class="md-skip">
+        <a href="#generics" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -1430,7 +1430,7 @@
     
   
   
-    <span class="md-status md-status--Pendente"></span>
+    <span class="md-status md-status--Em andamento"></span>
   
 
   
@@ -1455,7 +1455,7 @@
     
   
   
-    <span class="md-status md-status--Pendente"></span>
+    <span class="md-status md-status--Em andamento"></span>
   
 
   
@@ -3071,17 +3071,17 @@
   
 
 
-<h1 id="13-generic">13-Generic<a class="headerlink" href="#13-generic" title="Permanent link">&para;</a></h1>
+<h1 id="generics">Generics<a class="headerlink" href="#generics" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
-<!-- Descreva brevemente o objetivo deste tópico -->
-
+<p>Pode colocar tipos genéricos para chamados de função, structs, enums, impls, entre outros usos que pede tipos de valor. Para chamar, usa a estrutura geral de <code>nome&lt;T, U, ...&gt;</code>.</p>
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Em rust, existe formas de criar funções, variáveis ou o que for aplicado com um tipo genérico, sem tipo estabelecido.</li>
+<li>Em Rust, existe formas de criar funções, variáveis ou o que for aplicável com um tipo genérico, sem tipo estabelecido.</li>
 <li>Uma de suas utilidades seria para reduzir funções similares que recebem tipos diferentes de valor.</li>
 <li>Para generalizar um valor, usa uma estrutura de, em funções, <code>fn nome_funcao&lt;T, U, ...&gt;(foo1: T,foo2: U,...) -&gt; (T, U, ...)</code>, sendo <code>T</code>, <code>U</code> ou qualquer outro nome possíveis nomes para valores genéricos (veja código 1).</li>
 <li>Para generalizar em structs, usa a estrutura <code>struct nomeStruct&lt;T, U, ...&gt; {foo1: bar1, foo2: bar2,...}</code>, sendo <code>barN</code> qualquer tipo de valor, incluindo os genéricos (veja código 2).</li>
-<li>Durante a declaração de uma variável que contenha generic, caso possua repetição do tipo genérico, ele terá o mesmo tipo para aquela instâjncia (veja código 3).</li>
+<li>Generics também podem ser usado em enums e traits, com estruturas similares aos citados. Em enum: <code>enum NomeEnum&lt;T, U, ...&gt;{foo1(T),foo2(U),...}</code>, e em impl <code>impl NomeStruct/NomeEnum&lt;T, U, ...&gt;{}</code> (veja código 3).</li>
+<li>Durante a declaração de uma variável que contenha generic, caso possua repetição do tipo genérico, ele terá o mesmo tipo para aquela instância (veja código 4).</li>
 </ul>
 <h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
 <h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>
@@ -3091,12 +3091,14 @@
 <span class="normal"><a href="#__codelineno-0-3">3</a></span>
 <span class="normal"><a href="#__codelineno-0-4">4</a></span>
 <span class="normal"><a href="#__codelineno-0-5">5</a></span>
-<span class="normal"><a href="#__codelineno-0-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="hll"><span class="k">fn</span><span class="w"> </span><span class="nf">Teste1</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nc">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="o">&gt;</span><span class="p">(</span><span class="n">var1</span><span class="p">:</span><span class="nc">T</span><span class="p">,</span><span class="n">var2</span><span class="p">:</span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="p">{</span><span class="w"> </span><span class="c1">// std::fmt foi usado para limitar o tipo de generic que pode receber (nesse caso, os compatíveis com display).</span>
-</span><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">    </span><span class="k">return</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span><span class="s">"{}{}"</span><span class="p">),</span><span class="n">var2</span><span class="p">,</span><span class="n">var1</span><span class="p">);</span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="hll"><span class="k">fn</span><span class="w"> </span><span class="nf">teste1</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nc">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="o">&gt;</span><span class="p">(</span><span class="n">var1</span><span class="p">:</span><span class="nc">T</span><span class="p">,</span><span class="n">var2</span><span class="p">:</span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="p">{</span><span class="w"> </span><span class="c1">// std::fmt foi usado para limitar o tipo de generic que pode receber (nesse caso, os compatíveis com display). Mais detalhes em Traits.</span>
+</span><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{} {}"</span><span class="p">,</span><span class="n">var2</span><span class="p">,</span><span class="n">var1</span><span class="p">);</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="p">}</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} {}"</span><span class="p">,</span><span class="n">Teste1</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s">"String"</span><span class="p">.</span><span class="n">to_string</span><span class="p">()),</span><span class="n">Teste1</span><span class="p">(</span><span class="mf">2.5</span><span class="p">,</span><span class="s">"Segunda string"</span><span class="p">.</span><span class="n">to_string</span><span class="p">()));</span><span class="w"> </span><span class="c1">//printa String1 Segunda string2.5\n</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="p">}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="hll"><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} {}"</span><span class="p">,</span><span class="n">teste1</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s">"String"</span><span class="p">.</span><span class="n">to_string</span><span class="p">()),</span><span class="n">teste1</span><span class="p">(</span><span class="mf">2.5</span><span class="p">,</span><span class="s">"Segunda string"</span><span class="p">.</span><span class="n">to_string</span><span class="p">()));</span><span class="w"> </span><span class="c1">//printa String1 Segunda string 2.5\n</span>
+</span><a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 2:
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
@@ -3117,38 +3119,100 @@ Código 2:
 <span class="normal"><a href="#__codelineno-1-16">16</a></span>
 <span class="normal"><a href="#__codelineno-1-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="hll"><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Teste2</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">U</span><span class="o">&gt;</span><span class="p">{</span>
-</span><a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="hll"><span class="w">        </span><span class="n">x</span><span class="p">:</span><span class="nc">T</span><span class="p">,</span>
-</span><a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="hll"><span class="w">        </span><span class="n">y</span><span class="p">:</span><span class="nc">U</span><span class="p">,</span>
-</span><a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="hll"><span class="w">        </span><span class="n">z</span><span class="p">:</span><span class="kt">i32</span>
+</span><a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="hll"><span class="w">        </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span>
+</span><a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="hll"><span class="w">        </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">U</span><span class="p">,</span>
+</span><a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="hll"><span class="w">        </span><span class="n">z</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span>
 </span><a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="hll"><span class="w">    </span><span class="p">}</span>
 </span><a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teste2</span><span class="p">{</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="hll"><span class="w">        </span><span class="n">x</span><span class="p">:</span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="hll"><span class="w">        </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
 </span><a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="hll"><span class="w">        </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="s">"String"</span><span class="p">.</span><span class="n">to_string</span><span class="p">(),</span>
 </span><a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="w">        </span><span class="n">z</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">    </span><span class="p">};</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teste2</span><span class="p">{</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="hll"><span class="w">        </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
 </span><a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="hll"><span class="w">        </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">9.6</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f32</span><span class="p">,</span>
 </span><a id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="w">        </span><span class="n">z</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="w">    </span><span class="p">};</span>
 <a id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 Código 3:
-<code>rust hl_lines="" linenums="1"
-fn main(){
-    struct Teste3&lt;T&gt;{
-        x:T,
-        y:T
-    }
-    let z = Teste3{
-        x:10.0,
-        y: 8.0
-    }
-    /* let w = Teste3{
-        x:10,
-        y: 9.8
-    } - Inválido: declarando 2 tipos diferentes de valor que eram pra ser iguais. */
-}</code></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span>
+<span class="normal"><a href="#__codelineno-2-20">20</a></span>
+<span class="normal"><a href="#__codelineno-2-21">21</a></span>
+<span class="normal"><a href="#__codelineno-2-22">22</a></span>
+<span class="normal"><a href="#__codelineno-2-23">23</a></span>
+<span class="normal"><a href="#__codelineno-2-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="hll"><span class="k">enum</span><span class="w"> </span><span class="nc">Teste3</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;</span><span class="p">{</span>
+</span><a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="hll"><span class="w">    </span><span class="n">X</span><span class="p">(</span><span class="n">T</span><span class="p">),</span>
+</span><a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="hll"><span class="w">    </span><span class="n">Y</span><span class="p">(</span><span class="n">U</span><span class="p">),</span>
+</span><a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="hll"><span class="w">    </span><span class="n">Z</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="n">U</span><span class="p">)</span>
+</span><a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="p">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="hll"><span class="k">impl</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nc">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="p">,</span><span class="n">U</span><span class="p">:</span><span class="w"> </span><span class="nc">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Teste3</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;</span><span class="p">{</span><span class="w"> </span><span class="c1">// std::fmt foi usado para limitar o tipo de generic que pode receber (nesse caso, os compatíveis com display). Mais detalhes em Traits.</span>
+</span><a id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="hll"><span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">teste</span><span class="o">&lt;</span><span class="n">P</span><span class="p">:</span><span class="w"> </span><span class="nc">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="o">&gt;</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="n">val</span><span class="p">:</span><span class="nc">P</span><span class="p">){</span>
+</span><a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="hll"><span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="bp">self</span><span class="w"> </span><span class="p">{</span>
+</span><a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="hll"><span class="w">        </span><span class="n">Teste3</span><span class="p">::</span><span class="n">X</span><span class="p">(</span><span class="n">var</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Printa {} + {}"</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">var</span><span class="p">),</span>
+</span><a id="__codelineno-2-11" name="__codelineno-2-11"></a><span class="hll"><span class="w">        </span><span class="n">Teste3</span><span class="p">::</span><span class="n">Y</span><span class="p">(</span><span class="n">var</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Printa {} + {}"</span><span class="p">,</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">var</span><span class="p">),</span>
+</span><a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="hll"><span class="w">        </span><span class="n">Teste3</span><span class="p">::</span><span class="n">Z</span><span class="p">(</span><span class="n">var1</span><span class="p">,</span><span class="w"> </span><span class="n">var2</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Printa {} + {} + {}"</span><span class="p">,</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">var1</span><span class="p">,</span><span class="w"> </span><span class="n">var2</span><span class="p">)</span>
+</span><a id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="p">}</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">Teste3</span><span class="o">&lt;</span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teste3</span><span class="p">::</span><span class="n">X</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+</span><a id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">Teste3</span><span class="o">&lt;</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="kt">i32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teste3</span><span class="p">::</span><span class="n">Y</span><span class="p">(</span><span class="mi">9</span><span class="p">);</span>
+</span><a id="__codelineno-2-20" name="__codelineno-2-20"></a><span class="hll"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teste3</span><span class="p">::</span><span class="n">Z</span><span class="p">(</span><span class="s">"String"</span><span class="p">.</span><span class="n">to_string</span><span class="p">(),</span><span class="o">-</span><span class="mi">10</span><span class="p">);</span>
+</span><a id="__codelineno-2-21" name="__codelineno-2-21"></a><span class="w">    </span><span class="n">x</span><span class="p">.</span><span class="n">teste</span><span class="p">(</span><span class="s">"aaaa"</span><span class="p">);</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22"></a><span class="w">    </span><span class="n">y</span><span class="p">.</span><span class="n">teste</span><span class="p">(</span><span class="mi">90</span><span class="p">);</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23"></a><span class="w">    </span><span class="n">z</span><span class="p">.</span><span class="n">teste</span><span class="p">(</span><span class="s">"printa"</span><span class="p">.</span><span class="n">to_string</span><span class="p">());</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+Código 4:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="hll"><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Teste4</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">{</span>
+</span><a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="hll"><span class="w">        </span><span class="n">x</span><span class="p">:</span><span class="nc">T</span><span class="p">,</span>
+</span><a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="hll"><span class="w">        </span><span class="n">y</span><span class="p">:</span><span class="nc">T</span>
+</span><a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teste4</span><span class="p">{</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="w">        </span><span class="n">x</span><span class="p">:</span><span class="mf">10.0</span><span class="p">,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="w">        </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">8.0</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="hll"><span class="w">    </span><span class="cm">/* let w = Teste4{</span>
+</span><a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="hll"><span class="cm">        x:10,</span>
+</span><a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="hll"><span class="cm">        y: 9.8</span>
+</span><a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="hll"><span class="cm">    }; - Inválido: declarando 2 tipos diferentes de valor que eram pra ser iguais. */</span>
+</span><a id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div></p>
 <h2 id="links-externos-relacionados">Links externos relacionados<a class="headerlink" href="#links-externos-relacionados" title="Permanent link">&para;</a></h2>
 <h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">&para;</a></h2>
 <ul>
