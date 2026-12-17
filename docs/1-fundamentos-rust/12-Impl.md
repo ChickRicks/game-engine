@@ -6,7 +6,7 @@ autor: ChickRicks
 tipo:
   - aprendizado
 ---
-# 12-Impls
+# Impls
 
 ## Resumo
 Para criar um impl, usa a estrutura `impl NomeStruct/NomeEnum{}`. Para criar métodos internos, usa a estrutura similar com funções: `fn foo(self || &self || &mut self,foo1,...){}`. Para chamar métodos do impl usa `foo.nomeMetodo`, sendo `foo` uma struct/enum.

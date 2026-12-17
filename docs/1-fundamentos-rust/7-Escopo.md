@@ -6,7 +6,7 @@ autor: ChickRicks
 tipo: 
 - aprendizado
 ---
-# Escopo
+# Escopos
 
 ## Resumo
 Variáveis ficam no escopo definido, que é definido pela quantidade de {} que estão aninhados (incluindo funções).
