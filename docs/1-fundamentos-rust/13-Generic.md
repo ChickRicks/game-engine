@@ -1,7 +1,7 @@
 ---
 status: Em andamento
 criado: 2026-12-15
-modificado: 2026-12-15
+modificado: 2026-12-16
 autor: ChickRicks
 tipo:
   - aprendizado

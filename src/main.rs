@@ -1,17 +1,12 @@
+fn shortest<'a>(s1: &'a str,s2: &'a str) -> &'a str{
+	if s1.chars().count() > s2.chars().count() {return s2;} else {return s1;}
+}
+
 fn main(){
-	struct Teste2<T,U>{
-		x:T,
-		y:U,
-		z:i32
+	let x = "Texto1";
+	{
+		let y = "Texto2";
+		let result = shortest(x,y);
+		println!("{}",result);
 	}
-	let w = Teste2{
-		x:1.0,
-		y: "String".to_string(),
-		z: -2
-	};
-	let v = Teste2{
-		x: 10 as u32,
-		y: 9.6 as f32,
-		z: 10
-	};
 }
