@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lifetimes" class="md-skip">
+        <a href="#15-lifetimes" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -1456,7 +1456,7 @@
     
   
   
-    <span class="md-status md-status--Pendente"></span>
+    <span class="md-status md-status--Em andamento"></span>
   
 
   
@@ -1500,7 +1500,7 @@
     
   
   
-    <span class="md-status md-status--Em andamento"></span>
+    <span class="md-status md-status--Pendente"></span>
   
 
   
@@ -1525,7 +1525,7 @@
     
   
   
-    <span class="md-status md-status--Em andamento"></span>
+    <span class="md-status md-status--Pendente"></span>
   
 
   
@@ -1570,10 +1570,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#links-relacionados" class="md-nav__link">
+  <a href="#descoberta-de-testes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Links relacionados
+        Descoberta de testes
       
     </span>
   </a>
@@ -1581,10 +1581,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#status" class="md-nav__link">
+  <a href="#codigos-relacionados" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Status
+        Códigos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links-externos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links externos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
       
     </span>
   </a>
@@ -2986,10 +3008,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#links-relacionados" class="md-nav__link">
+  <a href="#descoberta-de-testes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Links relacionados
+        Descoberta de testes
       
     </span>
   </a>
@@ -2997,10 +3019,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#status" class="md-nav__link">
+  <a href="#codigos-relacionados" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Status
+        Códigos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links-externos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links externos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
       
     </span>
   </a>
@@ -3027,25 +3071,82 @@
   
 
 
-<h1 id="lifetimes">Lifetimes<a class="headerlink" href="#lifetimes" title="Permanent link">&para;</a></h1>
+<h1 id="15-lifetimes">15-Lifetimes<a class="headerlink" href="#15-lifetimes" title="Permanent link">&para;</a></h1>
 <h2 id="resumo">Resumo<a class="headerlink" href="#resumo" title="Permanent link">&para;</a></h2>
 <!-- Descreva brevemente o objetivo deste tópico -->
 
 <h2 id="conteudo">Conteúdo<a class="headerlink" href="#conteudo" title="Permanent link">&para;</a></h2>
-<!-- Preencha conforme avança o estudo -->
-
-<h2 id="links-relacionados">Links relacionados<a class="headerlink" href="#links-relacionados" title="Permanent link">&para;</a></h2>
 <ul>
-<li></li>
+<li>Naturalmente, o lifetime de uma referência é implícita ao escopo que está, porém é possível criar lifetimes genéricos para referências, fazendo com que algumas referências tenham lifetimes diferentes do esperado.</li>
+<li>Para criar uma referência com comportamento de lifetime similar estática em uma função, usa a estrutura <code>fn nomeFuncao(foo: &amp;'nome bar,...) -&gt; &amp;'nome bar</code>, sendo <code>bar</code> a variável a ser referenciada (veja código 1).</li>
+<li>Para criar uma referência com comportamento de lifetime similar mutável, usa a estrutura <code>&amp;'nome mut foo</code>, sendo <code>foo</code> a variável a ser referenciada.</li>
+<li>Usar a estrutura de lifetime faz com que ele use o escopo mais fechado/dentro possível, fazendo com que variáveis de retorno tenha o lifetime do menor escopo possível (veja código 2).</li>
+<li>Em Rust, o compilador possui 3 regras para lidar de forma previsível os lifetimes (chamado de lifetime elision rules). Caso não obedeça uma das 3 regras, ele retorna erro:<ul>
+<li>O compilador aplica a cada valor vindo de uma referência um lifetime diferente.</li>
+<li>Caso possua apenas um valor com lifetime na entrada, o valor de saída terá seu valor de lifetime.</li>
+<li>Caso possua um <code>&amp;self</code> nos parâmetros de entrada da função, o lifetime das saídas terá o mesmo lifetime do valor self.</li>
 </ul>
-<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
-<blockquote>
-<p>[!NOTE] Progresso
-- [x] Estrutura criada
-- [ ] Conteúdo preenchido
-- [ ] Revisado</p>
-</blockquote>
-<hr />
+</li>
+<li>Criar lifetimes específicos exige melhor estudo da função em questão, caso algo na função precise de um lifetime de uma variável em específico ou evitar que o lifetime de algum valor mais interno atrapalhe o resultado.</li>
+<li>Para criar um lifetime genérico para uma struct, além de ter que preencher o lifetime para todos os parâmetros internos que são referências, usa a estrutura <code>struct NomeStruct&lt;'nome1,'nome2,...&gt; {foo1: &amp;'nomeN bar1,foo2: &amp;'nomeN bar2,...}</code>, sendo <code>'nomeN</code> a anotação do lifetime (veja código 3).</li>
+<li>Para criar um lifetime genérico para um impl, usa a mesma estrutura de genéricos: <code>impl NomeImpl&lt;'nome1, 'nome2,...&gt;{...}</code>, onde <code>'nomeN</code> é a anotação do lifetime (veja código 4).</li>
+<li>Existe um lifetime que implica ser do escopo global do código rust, possuindo a anotação <code>'static</code> (veja código 5).</li>
+</ul>
+<h2 id="descoberta-de-testes">Descoberta de testes<a class="headerlink" href="#descoberta-de-testes" title="Permanent link">&para;</a></h2>
+<h2 id="codigos-relacionados">Códigos relacionados<a class="headerlink" href="#codigos-relacionados" title="Permanent link">&para;</a></h2>
+<p>Código 1:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="hll"><span class="k">fn</span><span class="w"> </span><span class="nf">longest</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="p">(</span><span class="n">s1</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="n">s2</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">{</span><span class="w"> </span><span class="c1">// aqui a string slice resultante terá lifetime iigual aos valores de entrada da função.</span>
+</span><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="hll"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="n">chars</span><span class="p">().</span><span class="n">count</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">s2</span><span class="p">.</span><span class="n">chars</span><span class="p">().</span><span class="n">count</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="n">s1</span><span class="p">;}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="n">s2</span><span class="p">;}</span>
+</span><a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="p">}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="cm">/*</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="cm">fn shortest(s1: &amp;str,s2: &amp;str) -&gt; &amp;str{</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="cm">    if s1.chars().count() &gt; s2.chats().count() {return s2;} else {return s1;}</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="cm">}</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="cm">Existe um problema nessa função ligado a lifetimes: a &amp;str resultado não sabe se recebe o valor de lifetime de s1 ou de s2, tornando imprevisível o resultado (pode virar escopo global até virar escopo da função unicamente sem nenhuma certeza).</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="cm">*/</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"fusduyvsduyv"</span><span class="p">;</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Definitivamente a maior string slice"</span><span class="p">;</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">longest</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">));</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+Código 2:
+```rust hl_lines="" linenums="1"
+fn shortest&lt;'a&gt;(s1: &amp;'a str,s2: &amp;'a str) -&gt; &amp;'a str{
+    if s1.chars().count() &gt; s2.chars().count() {return s2;} else {return s1;}
+}</p>
+<p>fn main(){
+    let x = "Texto1";
+    {
+        let y = "Texto2";
+        let result1 = shortest(x,y);
+        println!("{}",result1);
+    }
+    let result2;
+    {
+        let z
+    }
+}
+```</p>
+<h2 id="links-externos-relacionados">Links externos relacionados<a class="headerlink" href="#links-externos-relacionados" title="Permanent link">&para;</a></h2>
+<h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">&para;</a></h2>
+<ul>
+<li>👈 <strong>Anterior:</strong> <a href="../14-Traits/">Traits</a></li>
+<li>➡️ <strong>Próximo:</strong> <a href="16-Smart-pointers">Smart Pointers</a></li>
+</ul>
 
 
 
